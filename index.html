@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; worker-src blob:; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta
+      name="description"
+      content="A little interactive museum of the 8-bit Atari. Hear the original speech technology from Kennedy Approach (1985) using your own copy of the game.">
+    <link rel="icon" href="data:,">
+    <title>Kennedy Approach · Radio room</title>
+    <style>
+*{box-sizing:border-box}:root{scrollbar-gutter:stable;color-scheme:dark;--bg: #0b141c;--card: #121f29;--field: #0c1821;--edge:
+#30414e;--ink: #ecf4f7;--dim: #a8bcc7;--green: #75e7b6;--amber: #ffc677;--tint: #193931;--warn: #ff9898;--mono: ui-monospace,
+Consolas, monospace}:root[data-theme=light]{color-scheme:light;--bg: #eef3f4;--card: #fff;--field: #f7fafa;--edge: #c6d3d7;
+--ink: #112d38;--dim: #496572;--green: #00694b;--amber: #8e4a00;--tint: #def5eb;--warn: #ae1e2d}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.52 Segoe UI,Arial,sans-serif}.wrap{width:min(1190px,94%);
+margin:auto}header{position:sticky;top:0;z-index:5;background:#0d202a;color:#f4fbff;border-bottom:1px solid #304650}.bar,
+.row,.seg{display:flex;align-items:center;gap:10px}.bar{height:78px}.logo{width:45px;color:#75e7b6;margin-right:3px}.brand{
+flex:1;line-height:1.1}.brand strong{font-size:24px;letter-spacing:-.7px}.brand small{display:block;color:#99b7bf;font:11px
+var(--mono);letter-spacing:1px;margin-top:7px}button,input,select,textarea{font:inherit;color:inherit;accent-color:var(--green);
+min-width:0;max-width:100%}button,select,input[type=search],textarea{background:var(--field);border:1px solid var(--edge);
+border-radius:8px;padding:8px 11px}select{min-height:40px}button,select,summary{cursor:pointer}button{display:inline-flex;
+align-items:center;justify-content:center;gap:6px;font-weight:600;font-size:14px;min-height:38px}button:hover:enabled,select:hover,
+input:hover{border-color:var(--green)}:focus-visible{outline:3px solid #42a5ff;outline-offset:2px}button:disabled{opacity:.47;
+cursor:default}.bar button{background:#142e3a;border-color:#36505a;color:#ddf3f5}.seg{gap:0}.seg button:first-child{border-radius:7px
+0 0 7px}.seg button:last-child{border-radius:0 7px 7px 0}.seg [aria-pressed=true]{background:#b5f6d8;color:#0a2925}.primary{
+background:#70e7b4;color:#082a23;border-color:#70e7b4;font-size:16px;padding:11px 20px}.primary:hover:enabled{background:#96f6cc}
+.playing,.playing:hover:enabled{background:#fb8184;color:#260b11;border-color:#fb8184}.link,a{color:var(--green)}.link{border:0;
+padding:3px 0;min-height:28px;background:none}.link:hover{text-decoration:underline}.hero,.panel,.notice{background:var(--card);
+border:1px solid var(--edge);border-radius:16px}.hero{display:grid;grid-template-columns:1.06fr 1fr;overflow:hidden;margin:32px
+0 20px}.intro{padding:clamp(22px,3.1vw,46px)}.intro p{font-size:17px;color:var(--dim);max-width:33em}.scope{background:#07191e;
+display:grid;align-items:center}.scope svg{width:100%;height:auto}.tag,.badge,#clock{font:600 12px var(--mono);letter-spacing:1.4px;
+color:var(--green)}.intro>.tag:before{content:"";display:inline-block;width:8px;height:8px;background:var(--green);border-radius:50%;
+margin-right:9px}h1,h2,h3,p{margin:0}h1{font-size:clamp(33px,4vw,55px);line-height:1.04;letter-spacing:-.047em;margin:20px
+0 15px;text-wrap:balance}h2{font-size:24px;letter-spacing:-.6px}h3{font-size:18px}.drop{border:1px dashed var(--green);border-radius:11px;
+padding:20px;margin:24px 0 14px;background:var(--tint);display:flex;gap:12px;align-items:center;flex-wrap:wrap}.drop small{
+width:100%;font-family:var(--mono)}body.drag main{outline:3px dashed var(--green);outline-offset:5px}small,.muted,.fine,
+.intro p.fine,footer{font-size:13px;color:var(--dim)}.story{display:grid;grid-template-columns:1fr 2fr;gap:25px;padding:34px
+2%;align-items:start}.story h2{margin-top:9px}.story p{line-height:1.75;color:var(--dim);max-width:48em}footer{padding:19px
+2% 30px;border-top:1px solid var(--edge)}#credits{margin-top:.65em}.panel,.notice{padding:20px;min-width:0}.notice,.source{
+margin:20px 0}.notice{color:var(--amber);overflow-wrap:anywhere}.notice>*{margin:4px 9px 4px 0}#verified,.t,.badge,summary{
+color:var(--green)}.p{color:var(--amber)}#invalid{color:var(--warn);overflow-wrap:anywhere}.row{flex-wrap:wrap}.grow{flex:1}
+.row h2{margin-right:auto}.badge{font-size:11px;white-space:nowrap;letter-spacing:1px;background:var(--tint);border-radius:5px;
+padding:5px 7px}.desk{display:grid;grid-template-columns:minmax(390px,.96fr) minmax(430px,1.24fr);gap:20px;align-items:start}
+.dict,.editor,#composeFields{display:flex;flex-direction:column;gap:12px}.dict,.editor{scroll-margin-top:90px}.dict{position:sticky;
+top:94px;max-height:calc(100vh - 109px)}#list,#transcript{overflow:auto;scrollbar-width:thin;scrollbar-color:var(--edge)
+transparent}#list{min-height:105px}#group{max-width:46%}.word{display:flex;gap:6px;align-items:center;border-top:1px solid
+var(--edge);padding:9px 1px}.word b{font:600 15px var(--mono);color:var(--green);margin-right:5px;min-width:2.2em;text-align:center}
+.word small{display:block}.word button{padding:7px;min-width:35px}summary{font-weight:600;font-size:14px}details[open]>summary{
+margin-bottom:10px}details .row{margin:9px 0}code{display:block;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--dim);
+margin-top:10px}#preset{width:100%;margin-top:-7px}.tools{gap:6px}.tools button{padding:6px 10px}textarea{width:100%;resize:vertical;
+font:15px/1.65 var(--mono);color:var(--green);min-height:115px}.transport{border-top:1px solid var(--edge);padding-top:16px}
+.transport button,.transport select{min-height:46px}.waveform{position:relative;background:var(--field);border:1px solid
+var(--edge);overflow:hidden;border-radius:7px}.waveform canvas.seekable{cursor:pointer}#wavebox{height:69px}canvas{width:100%;
+height:100%;display:block}.playhead{position:absolute;inset:0 auto 0 var(--position, 0%);width:2px;background:var(--amber);
+pointer-events:none}#transcript{max-height:330px}.line{padding:10px 0;border-top:1px solid var(--edge)}.line strong{display:block;
+font:700 12px var(--mono);letter-spacing:1px;text-transform:uppercase;margin-bottom:5px}.token{border:0;min-height:25px;
+padding:2px 4px;background:none;font-size:15px;font-weight:450}.token:disabled{opacity:1}.token:hover:enabled{background:var(--tint)}
+.token.active{background:var(--amber);color:var(--bg)}.line small{display:block;margin-top:4px}.mobile{display:none}.quiz{
+margin:0 0 18px;padding:14px 20px}.quiz summary{font-size:15px}.quiz .primary{padding:7px 16px}.quiz button:disabled{opacity:.76}
+#feedback{color:var(--green)}.word .grow{min-width:0;overflow-wrap:anywhere}#seconds{width:67px;background:var(--field);
+border:1px solid var(--edge);padding:7px 4px;border-radius:7px}.guide p{margin:10px 0;color:var(--dim)}.guide pre{margin:0}
+.guide code{color:var(--green)}.intro .museum{font-size:clamp(19px,1.6vw,23px);font-weight:600;line-height:1.32;letter-spacing:-.015em;
+color:var(--green);margin:0 0 14px;text-wrap:balance}.story .reminder{display:none;color:var(--green);margin-top:10px;line-height:1.5;
+max-width:24em}#hero[hidden]~.story .reminder{display:block}.intro .invitation{margin-top:12px}#theme{background:#142e3a;
+color:#effaff;border-color:#36505a;max-width:185px;font-size:14px}#ident{margin:17px 0 21px}#ident h1{margin:0 0 16px;line-height:1.11}
+#ident h1 span{display:inline-block;position:relative}#ident h1 .saying{color:var(--amber);box-shadow:0 3px currentColor}
+.identRow{display:flex;align-items:stretch;gap:9px}.identTrack{flex:1;min-width:0;height:54px}#identNote{display:block;margin-top:7px;
+font-size:12px;line-height:1.4}#identPlay{font:bold 15px var(--mono);letter-spacing:1px;position:relative;overflow:hidden;
+isolation:isolate;padding:10px 16px}#identPlay:not(.playing):after{content:"";position:absolute;bottom:0;left:0;right:0;
+height:5px;background:linear-gradient(90deg,#ff8142 0 16%,#ffcb49 16% 32%,#9bff9d 32% 48%,#43dfff 48% 64%,#8a84ff 64% 80%,#da63ff
+80% 100%)}@media(prefers-reduced-motion:no-preference){#identPlay:enabled:not(.playing):before{content:"";position:absolute;
+z-index:-1;inset:0;transform:translate(-120%);background:linear-gradient(105deg,transparent 20%,#fff9 45%,#fff9 52%,transparent
+72%);animation:scanButton 3.6s ease-in-out 3}#identPlay:enabled:not(.playing) svg{animation:invitePlay 3.6s ease-in-out 3}
+@keyframes scanButton{0%,10%{transform:translate(-115%)}40%,to{transform:translate(115%)}}@keyframes invitePlay{0%,45%,to{
+transform:scale(1)}24%{transform:scale(1.38)}}}#identDock #ident{display:grid;grid-template-columns:auto 1fr;align-items:center;
+gap:4px 22px}#identDock h1{font-size:23px;margin:0}#identDock #identNote{grid-column:1/-1;margin:0}#identDock .nativeInfo{
+grid-column:1/-1}#identDock .identTrack{height:42px}#sector,.bitmap{display:none}:root[data-theme=kennedy]{color-scheme:light;
+--bg: var(--a136);--card: var(--a136);--field: color-mix(in srgb, var(--a136) 25%, var(--a15));--edge: var(--a0);--ink: var(--a0);
+--dim: var(--a0);--green: var(--a0);--amber: #431600;--tint: var(--a104);--warn: #74051f}[data-theme=kennedy] body{font-family:var(--mono);
+background-color:var(--bg);background-image:radial-gradient(#0007 1px,transparent 1px);background-size:24px 15px}[data-theme=kennedy]
+:is(button,select,input,textarea,.panel,.hero,.drop,.notice,.badge,.identTrack,#wavebox){border-radius:0}[data-theme=kennedy]
+header{background:var(--a104);color:var(--ink);border-bottom:5px solid var(--ink)}[data-theme=kennedy] .brand small,[data-theme=kennedy]
+.logo{color:var(--ink)}[data-theme=kennedy] :is(.hero,.panel,.notice){border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+[data-theme=kennedy] :is(.tag,.badge){background:var(--a0);color:var(--a43);padding:6px 9px}[data-theme=kennedy] .intro>
+.tag:before{background:var(--a38)}[data-theme=kennedy] :is(.bar button,#theme,.primary){background:var(--a0);color:var(--a15);
+border:2px solid var(--a0)}[data-theme=kennedy] :is(.seg [aria-pressed=true],.primary:hover:enabled,#identPlay){background:var(--a43);
+color:var(--a0)}[data-theme=kennedy] .playing,[data-theme=kennedy] #identPlay.playing{background:var(--a38);color:var(--a15)}
+[data-theme=kennedy] .scope{background:var(--a0);padding:12px}[data-theme=kennedy] .scope svg{display:none}[data-theme=kennedy]
+#sector{display:block;image-rendering:pixelated;height:auto;width:100%}[data-theme=kennedy] :is(.brand strong,#ident h1 span){
+position:relative;color:transparent;display:inline-block;font-size:0;line-height:1}[data-theme=kennedy] .bitmap{display:block;
+height:auto;width:100%;image-rendering:pixelated}[data-theme=kennedy] .brand strong{width:min(30vw,295px);max-width:245px}
+[data-theme=kennedy] #ident h1 span{width:2.75em;vertical-align:middle;font-size:inherit;line-height:0;text-indent:-9999px;
+overflow:hidden;padding:4px 0;margin:3px 0}[data-theme=kennedy] #ident h1 span:nth-child(2){width:1.38em}[data-theme=kennedy]
+#ident h1 span:nth-child(3){width:4.82em}[data-theme=kennedy] #ident h1 span:nth-child(4){width:6.19em}[data-theme=kennedy]
+#ident h1{font-size:clamp(28px,3vw,44px);text-wrap:balance;line-height:1.05}[data-theme=kennedy] #identDock h1{font-size:19px}
+[data-theme=kennedy] #ident h1 .saying{background:var(--a43);box-shadow:0 3px var(--a0)}[data-theme=kennedy] :is(.story,
+footer,#identDock,#status,.mobile){background:var(--bg)}[data-theme=kennedy] .dict h2,[data-theme=kennedy] .editor h2{background:var(--a0);
+color:var(--a15);text-transform:uppercase;letter-spacing:1px;padding:1px 8px}[data-theme=kennedy] :focus-visible{outline-color:var(--a0)}
+[data-theme=kennedy] .token.active{color:#fff}.atariScreen,.paletteBox{display:none}[data-theme=kennedy] .atariScreen{display:grid;
+gap:clamp(15px,3vw,48px);justify-items:center;align-items:center;width:100%}.atariScreen canvas{width:100%;height:auto;image-rendering:pixelated}
+#sectorName,#sectorCall{max-width:420px}[data-theme=kennedy] .paletteBox{display:block;margin:15px 0}#swatches code{padding-left:6px;
+border-inline-start:16px solid var(--swatch-color)}[data-theme=kennedy] .brand small{margin-top:5px}.paletteJump{display:none}
+[data-theme=kennedy] .paletteJump{display:flex;margin:8px 0 -12px auto;background:var(--bg);padding:2px 6px}.word[aria-current=true]{
+background:var(--amber);color:var(--bg);box-shadow:inset 4px 0 currentColor}.word[aria-current=true] :is(b,small){color:inherit}
+.word[aria-current=true] .grow{font-weight:700}.word[aria-current=true] button:not(.playing){color:var(--ink)}[data-theme=kennedy]
+.word[aria-current=true]{background:var(--a43);color:var(--a0)}.nativeInfo{margin-top:10px;font-size:.9rem}.nativeInfo p{
+font-size:inherit;line-height:1.5;margin:10px 0}#editor{scroll-margin-top:95px}#transcript .line small.token{display:inline-block;
+margin:0 3px;font-size:.78em}#editToggle{display:none}#loading{width:min(26rem,calc(100% - 2rem));max-height:calc(100% -
+2rem);margin:auto;color:var(--ink);padding:clamp(18px,4vw,28px)}#loading::backdrop{background:#050f16b8}html:has(#loading[open]){
+overflow:hidden}#loadingMessage{color:var(--dim);margin-top:8px}#loading progress{display:block;width:100%;height:12px;margin:16px
+0;accent-color:var(--green)}#chooser{display:grid;gap:8px;margin:12px 0}#loading .row{justify-content:flex-end;margin-top:16px}
+#loading button{min-height:44px}@media(max-width:920px){.desk{grid-template-columns:1fr}.editor{grid-row:1}.dict{position:static;
+max-height:850px}.mobile{display:flex;margin-bottom:15px}.hero{grid-template-columns:1.15fr 1fr}.intro{padding:22px}.drop{
+padding:14px}#identDock #ident{display:block}#identDock h1{margin-bottom:10px}#identDock #identNote{margin-top:6px}}@media(max-width:700px){
+.hero,.story{grid-template-columns:1fr}.scope svg{max-height:275px}.story{gap:12px}.bar{gap:5px}.brand{min-width:0}.bar button{
+padding:6px 8px}.hero{margin-top:15px}.panel:where(:not(.quiz)){padding:15px}.row{gap:7px}.word{gap:4px}.word button{padding:5px}
+.intro p{font-size:16px}.source .grow{display:none}.tag{font-size:10px}.intro h1{max-width:10em}.transport button{padding:8px}
+.tools button{font-size:13px}.drop small{font-size:11px}.wrap{width:95%}#theme{padding:4px;font-size:12px}.brand small{letter-spacing:0;
+font-size:7px}.logo{display:none}.brand strong{font-size:clamp(13px,4vw,20px)}#identPlay{padding:8px;letter-spacing:0;font-size:13px}
+#ident h1{font-size:clamp(27px,7.8vw,36px)}[data-theme=kennedy] .brand strong{width:min(37vw,100%,230px)}[data-theme=kennedy]
+#ident h1{font-size:clamp(22px,6.7vw,33px)}[data-theme=kennedy] .atariScreen{padding:10px 0}}@media(min-width:921px)and (max-height:760px){
+.dict{position:static;max-height:840px}}@media(max-width:700px),(pointer:coarse)and (orientation:landscape)and (max-width:1024px)and (max-height:540px){
+.intro{display:flex;flex-direction:column;min-width:0;padding:16px}.intro>:is(.tag,#ident,.drop,.fine){order:-1}.intro .drop{
+margin:0 0 6px;padding:10px;gap:6px}.intro .fine{margin-bottom:20px}.drop #open{width:100%}.drop>span{display:none}.bar{
+height:56px}.bar :is(button,select),.word button,.tools :is(button,input),#preset{min-height:44px}.word button,.seg button{
+min-width:44px}#theme{max-width:min(28vw,150px)}#editToggle{display:flex;align-self:start;min-height:44px}#editToggle:before{
+content:"";border-block:4px solid transparent;border-left:6px solid currentColor}#editToggle[aria-expanded=true]:before{
+transform:rotate(90deg)}#editToggle[aria-expanded=false]+#composeFields{display:none}#composeFields :is(input,textarea),
+#search,#preset{font-size:16px}#editor,#dictionary{scroll-margin-top:66px}nav.mobile a{display:inline-flex;align-items:center;
+min-height:44px;padding-inline:8px}#invalid:empty{display:none}}@media(pointer:coarse)and (orientation:landscape)and (max-width:1024px)and (max-height:540px){
+.bar{height:auto;min-height:48px;padding-block:4px}#editor{gap:8px}.transport{padding-top:8px}.hero{margin-top:8px}#ident{
+margin:8px 0 12px}#ident h1{margin-bottom:8px}.identTrack{height:44px}#editor,#dictionary{scroll-margin-top:56px}#transcript{
+max-height:55vh}}@media(pointer:coarse)and (orientation:landscape)and (max-width:1024px)and (max-height:540px)and (min-width:740px){
+.hero{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:16px;padding:14px}.intro{display:contents}.intro>:is(.tag,
+#ident,.drop,.fine){grid-column:1}.intro>p:not(.fine){grid-column:1/-1;max-width:none}.scope{grid-area:1 / 2 / 5 / 3;align-self:start}
+.desk{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:10px}#editor{grid-area:1 / 1}#dictionary{grid-area:1 / 2;
+position:static;max-height:calc(100dvh - 60px)}.desk .panel{padding:12px}.mobile{display:none}}
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <svg
+          class="logo"
+          viewBox="0 0 48 48"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+        >
+          <circle cx="24" cy="24" r="20" />
+          <circle cx="24" cy="24" r="12" />
+          <path d="M24 1v8m0 30v8M1 24h8m30 0h8M24 24 40 12" />
+          <path d="M24 24 27 5Q35 6 40 12Z" fill="currentColor" opacity=".28" />
+          <circle cx="24" cy="24" r="2" fill="currentColor" />
+          <circle cx="15" cy="33" r="1.7" fill="currentColor" />
+        </svg>
+        <div class="brand">
+          <strong>Kennedy Approach</strong>
+          <small>ATARI 8-BIT &nbsp; / &nbsp; MICROPROSE &nbsp; / &nbsp; 1985</small>
+        </div>
+        <div class="seg">
+          <button type="button" id="en" lang="en" title="English">EN</button>
+          <button type="button" id="cs" lang="cs" title="Česky">CS</button>
+        </div>
+        <select id="theme"></select>
+      </div>
+    </header>
+    <div class="wrap">
+      <main>
+        <button type="button" class="link paletteJump" id="paletteJump" data-cs="Upravit paletu Atari">
+          Adjust Atari palette
+        </button>
+        <input hidden type="file" id="file" accept=".atr,.xex,.zip,.bin">
+        <input hidden type="file" id="txt" accept=".txt,text/plain">
+        <div class="notice" id="status" role="status" hidden><span id="message"></span></div>
+        <dialog id="loading" class="panel" aria-labelledby="loadingTitle">
+          <h2 id="loadingTitle" data-cs="Načítání hry">Loading game</h2>
+          <p id="loadingMessage" role="status"></p>
+          <progress id="progress" max="135" aria-labelledby="loadingMessage"></progress>
+          <div id="chooser" hidden>
+            <label for="variant" data-cs="V archivu je víc verzí. Vyber jednu."
+              >Several versions found. Choose one to load.</label>
+            <select id="variant"></select>
+          </div>
+          <div class="row">
+            <button type="button" id="cancel" data-cs="Zrušit" autofocus>Cancel</button>
+            <button type="button" class="primary" id="use" data-cs="Načíst" hidden>Load</button>
+          </div>
+        </dialog>
+        <section class="hero" id="hero">
+          <div class="intro">
+            <div class="tag">
+              <span data-cs="RÁDIOVÁ DÍLNA  /  FANOUŠKOVSKÝ PROJEKT">RADIO ROOM / FAN PROJECT</span>
+            </div>
+            <div id="ident">
+              <h1 lang="en">
+                <span>This</span> <span>is</span> <span>Kennedy</span> <span>Approach.</span>
+              </h1>
+              <div class="identRow">
+                <button type="button" id="identPlay" class="primary" disabled>▶ PLAY</button>
+                <div class="waveform identTrack">
+                  <canvas id="identWave" aria-hidden="true"></canvas>
+                  <span class="playhead" id="identHead"></span>
+                </div>
+              </div>
+              <small id="identNote" data-cs="Úvodní pozdrav si můžeš přehrát i bez souboru hry."
+                >You can play the greeting before choosing a game file.</small
+              >
+              <details class="nativeInfo">
+                <summary data-cs="Jak vznikl úvodní pozdrav">How the greeting works</summary>
+                <p
+                  data-cs="Přehrávač sestaví celou větu z ručně napsané výslovnosti a přehraje ji z řečové banky ve formátu Atari. V rádiových dialozích pochází „This is“ ze souboru hry."
+                >
+                  The player builds the title phrase from its hand-written pronunciation and plays it
+                  from an Atari-format speech bank. Radio dialogues use “This is” from your game file.
+                </p>
+              </details>
+            </div>
+            <p
+              class="museum"
+              data-cs="Je to vlastně takové malé interaktivní muzeum osmibitového Atari."
+            >
+              In a way, this is a little interactive museum of the 8-bit Atari.
+            </p>
+            <p
+              data-cs="Taky tě při prvním pilotově „Roger“ napadlo, jak může osmibitové Atari s pouhými 64 KB paměti takhle mluvit?"
+            >
+              Remember hearing the pilot say “Roger” for the first time and wondering how an 8-bit Atari
+              could talk like that with just 64 KB of RAM?
+            </p>
+            <p
+              class="invitation"
+              data-cs="Zachovali jsme původní technologii řeči z roku 1985. Načti svou kopii hry a nech věž i pilota znovu promluvit. Tentokrát je na tobě, co si řeknou. Vlastní dialog si můžeš poskládat ze 40 původních a 2 nových slov a frází."
+            >
+              We’ve preserved the original speech technology from 1985. Open your copy of the game to
+              hear the tower and pilot again. This time, you get to write both sides of the conversation
+              using the game’s 40 words and phrases plus 2 new ones.
+            </p>
+            <div class="drop" id="drop">
+              <button type="button" id="open" class="primary">
+                <span data-cs="Vybrat soubor hry">Choose game file</span>
+              </button>
+              <span data-cs="nebo ho přetáhni sem">or drop it here</span>
+              <small>ATR &nbsp;·&nbsp; XEX &nbsp;·&nbsp; ZIP &nbsp;·&nbsp; BIN (64 KiB RAM)</small>
+            </div>
+            <p
+              class="fine"
+              data-cs="Použij vlastní kopii hry. Vše probíhá v prohlížeči, soubor nikam neodesíláme. Žádná OS ROM ani instalace."
+            >
+              Use your own copy of the game. Your file stays in the browser. No OS ROM or installation
+              needed.
+            </p>
+          </div>
+          <div class="scope" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 460" fill="none">
+<defs>
+ <radialGradient id="glow"><stop stop-color="#12453c"/><stop offset="1" stop-color="#071d22"/></radialGradient>
+ <linearGradient id="beam" x1=".1" y1="0" x2=".68" y2=".7"><stop stop-color="#49edac" stop-opacity="0"/><stop offset=".54" stop-color="#49edac" stop-opacity=".06"/><stop offset="1" stop-color="#49edac" stop-opacity=".35"/></linearGradient>
+ <clipPath id="disc"><circle cx="260" cy="230" r="192"/></clipPath>
+ <g id="plane" fill="#a2ffcc"><path d="M0-9 2-7 2-2 9 3 9 5 2 3 1 7 4 9 -4 9 -1 7 -2 3 -9 5 -9 3 -2-2 -2-7Z"/><path d="M0 17v4m0 7v3m0 7v2" stroke="#76d5ab" stroke-width="2"/></g>
+</defs>
+<rect width="520" height="460" fill="#07191e"/>
+<circle cx="260" cy="230" r="192" fill="url(#glow)"/>
+<g clip-path="url(#disc)">
+<path d="M36 343 128 293 156 269 179 220 213 158 210 135 218 114 220 72 200 34M207 214 235 160 234 129 258 91 300 76 374 19M214 225 257 163 300 167 322 154 350 158 388 148 465 119 475 153 405 179 367 185 310 213 290 212 266 242 240 250ZM117 400 163 331 198 309 179 277 149 315M196 281 210 246 186 243 173 272Z" fill="#598479" fill-opacity=".11" stroke="#60968b" stroke-opacity=".58"/>
+<g stroke="#78dcb4" opacity=".28"><circle cx="260" cy="230" r="48"/><circle cx="260" cy="230" r="96"/><circle cx="260" cy="230" r="144"/><path d="M68 230h384M260 38v384M124 94l272 272M124 366 396 94" stroke-dasharray="4 5"/></g>
+<path d="M260 230 311 44A193 193 0 0 1 421 125Z" fill="url(#beam)"/><path d="M260 230 421 125" stroke="#70ffc1" stroke-width="1.6"/>
+<path d="m253 230 7-7 7 7-7 7zM245 230h30M260 215v30" stroke="#ffc577" stroke-width="1.7"/>
+<path d="M165 144l16-15h8M326 176l12-16h7M303 328l18-14h8M169 304l-14-13h-8" stroke="#75cca7"/>
+<use href="#plane" transform="translate(165 144) rotate(115)"/><use href="#plane" transform="translate(326 176) rotate(-122)"/><use href="#plane" transform="translate(303 328) rotate(-45)"/><use href="#plane" transform="translate(169 304) rotate(18)"/>
+<g font-family="monospace" font-size="14" font-weight="bold" fill="#a2ffcc"><text x="193" y="128">N241</text><text x="193" y="144">030</text><text x="349" y="158">DL412</text><text x="349" y="174">040</text><text x="331" y="313">UA326</text><text x="331" y="329">040</text><text x="106" y="287">AF123</text><text x="119" y="303">020</text><text x="277" y="248" fill="#ffc577">JFK</text></g>
+</g>
+<g stroke="#65c9a2"><circle cx="260" cy="230" r="192" opacity=".7"/><circle cx="260" cy="230" r="198" stroke-dasharray="1 5.91" stroke-width="5" opacity=".57"/><circle cx="260" cy="230" r="201" stroke-dasharray="1.5 51.12" stroke-width="10"/></g>
+<g font-family="monospace" fill="#8dc9b5" letter-spacing="1" font-size="12" text-anchor="middle"><text x="260" y="19">360</text><text x="489" y="234">090</text><text x="260" y="451">180</text><text x="31" y="234">270</text><text x="43" y="29">KJFK</text><text x="469" y="435">RNG 40</text></g>
+</svg>
+
+            <div class="atariScreen">
+              <canvas id="sectorName" width="160" height="14"></canvas>
+              <canvas id="sector" width="320" height="220"></canvas>
+              <canvas id="sectorCall" width="160" height="14"></canvas>
+            </div>
+          </div>
+        </section>
+        <section id="studio" hidden>
+          <div id="identDock"></div>
+          <div class="source panel">
+            <div class="row">
+              <strong id="verified"></strong><span class="muted" id="kind"></span>
+              <span class="grow"></span>
+              <button type="button" id="change" data-cs="Vybrat hru">Choose game</button>
+            </div>
+            <details id="tech">
+              <summary data-cs="Jak vznikl zvuk a co se ověřilo">
+                How the audio was made and verified
+              </summary>
+              <p
+                data-cs="Malý emulátor 6502 spustí řečovou rutinu z tvého souboru. Z jejího výstupu vznikne zvuk 22 050 Hz, 16 bitů, mono. Otisky SHA-256 všech tří sad před přidáním šumu souhlasí s naší referenční rekonstrukcí. Šum rádia napodobujeme podle čipu POKEY."
+              >
+                A small 6502 emulator runs the speech routine from your file. Its output becomes 22,050
+                Hz, 16-bit mono audio. All three voice banks match the SHA-256 fingerprints of our
+                reference reconstruction before radio noise is added. The static is an approximation
+                based on POKEY.
+              </p>
+              <code id="details"></code>
+            </details>
+          </div>
+          <details class="panel quiz" id="quiz" hidden>
+            <summary data-cs="Poslechový kvíz · Poznáš, co říkají?">
+              Listening quiz · Can you make out the words?
+            </summary>
+            <div class="row">
+              <label for="quizVoice" data-cs="Hlas v kvízu">Quiz voice</label>
+              <select id="quizVoice"></select>
+              <button type="button" id="next" class="primary"></button>
+              <button type="button" id="again"></button><span class="grow"></span>
+              <strong id="score"></strong>
+              <button type="button" class="link" id="reset" data-cs="Vynulovat">Reset</button>
+            </div>
+            <div class="row" id="answers"></div>
+            <p role="status" id="feedback"></p>
+          </details>
+          <nav class="mobile row">
+            <a href="#editor" data-cs="Dialog">Dialogue</a>
+            <a href="#dictionary" data-cs="Slovník">Dictionary</a>
+          </nav>
+          <div class="desk">
+            <section class="panel dict" id="dictionary">
+              <a class="mobile" href="#editor" data-cs="↑ Zpět k dialogu">↑ Back to dialogue</a>
+              <div class="row">
+                <h2 data-cs="Slovník">Dictionary</h2>
+                <small class="badge" id="count"></small>
+              </div>
+              <div class="row">
+                <label for="voice" data-cs="Hlas slovníku">Dictionary voice</label>
+                <select id="voice" class="grow"></select>
+              </div>
+              <div class="row">
+                <input type="search" id="search" class="grow"><select id="group"></select>
+              </div>
+              <div id="list"></div>
+            </section>
+            <section class="panel editor" id="editor">
+              <div class="row">
+                <h2 data-cs="Rádiový dialog">Radio dialogue</h2>
+                <span class="badge">HEX &nbsp; 00–2C</span>
+              </div>
+              <label for="preset" data-cs="Ukázky spojení">Example transmissions</label>
+              <select id="preset"></select>
+              <button
+                type="button"
+                id="editToggle"
+                aria-expanded="false"
+                aria-controls="composeFields"
+                data-cs="Upravit scénář"
+              >
+                Edit script
+              </button>
+              <div id="composeFields">
+                <div class="row tools">
+                  <button type="button" data-insert="T"></button>
+                  <button type="button" data-insert="P"></button>
+                  <button type="button" data-insert="N"></button>
+                  <button type="button" id="addPause" data-cs="+ Pauza">+ Pause</button>
+                  <label
+                    ><input
+                      type="number"
+                      id="seconds"
+                      min="0.01"
+                      max="600"
+                      step="any"
+                      value="2"
+                      required>
+                    s</label
+                  >
+                </div>
+                <div class="row additions">
+                  <button type="button" data-insert="KENNEDY APPROACH">+ Kennedy Approach</button>
+                  <small data-cs="★ Vlož výrazy ze slovníku nebo piš anglicky, třeba Turn right to 274"
+                    >★ Add dictionary words or type English, e.g. Turn right to 274</small
+                  >
+                </div>
+                <textarea
+                  id="script"
+                  rows="5"
+                  maxlength="32000"
+                  spellcheck="false"
+                  autocapitalize="off"
+                  aria-label="HEX"
+                ></textarea>
+                <small
+                  data-cs="Hlas platí až do další změny. Tlačítkem + ve slovníku vložíš HEX na kurzor. Délku pauzy můžeš přepsat, třeba na [0.5s]."
+                  >A voice stays active until changed. Use + in the dictionary to insert a HEX code at
+                  the cursor. Edit a pause to any length, e.g. [0.5s].</small
+                >
+                <div class="row">
+                  <button type="button" id="read" class="link" data-cs="Otevřít TXT">Open TXT</button>
+                  <button type="button" id="write" class="link" data-cs="Uložit TXT bez zvuků">
+                    Save audio-free TXT</button>
+                  <span class="grow"></span>
+                  <button type="button" id="clear" class="link" data-cs="Vymazat">Clear</button>
+                </div>
+                <details class="guide">
+                  <summary data-cs="Jak napsat vlastní dialog">How to write a dialogue</summary>
+                  <p
+                    data-cs="T zapne věž, P pilota a N původní hlas. Bez značky začne N. Každá značka zahájí nové vysílání, i když se hlas nezmění. Výběr hlasu ve slovníku slouží k poslechu jednotlivých slov."
+                  >
+                    T starts the tower, P the pilot and N the normal voice. N is the default. Each marker
+                    starts a transmission, even when the speaker stays the same. The dictionary voice
+                    only affects individual word playback.
+                  </p>
+                  <p
+                    data-cs="Obě slova pozdravu můžeš zapsat jejich názvem. Mezery můžeš nahradit podtržítky. Pro pozdrav napiš T 10 KENNEDY APPROACH. Ukázky slouží jen pro zábavu."
+                  >
+                    Enter either greeting word by name. Spaces or underscores both work. Try T 10 KENNEDY
+                    APPROACH. Examples are for entertainment.
+                  </p>
+                  <pre><code>T 0C 04 01 02 27 [1s]
+P 13</code></pre>
+                  <p
+                    data-cs="Věž povolí letu Delta 412 přistání. Po sekundě ticha pilot odpoví „Roger“. Pauzy 28 až 2C nechají vysílačku zapnutou. [1s] ukončí vysílání. Krátký nádech [+0.2s] nechá vysílačku zapnutou."
+                  >
+                    The tower clears Delta 412 to land. After one second of silence the pilot replies
+                    “Roger”. Codes 28 to 2C keep the radio open. [1s] ends the transmission. A breath
+                    such as [+0.2s] keeps the radio open.
+                  </p>
+                  <p
+                    data-cs="Kurz zapisuj po číslicích. Pro 3 000 stop použij 03 26. Příkaz „Climb to“ má kód 24 a odpověď „Climbing to“ kód 22. Volbu hlasu přidej před první slovo. Esc zastaví přehrávání."
+                  >
+                    Enter headings digit by digit. Use 03 26 for 3,000 feet. “Climb to” is 24 and
+                    “Climbing to” is 22. Insert the voice before the first word. Esc stops playback.
+                  </p>
+                  <p
+                    data-cs="TXT uchová slova, hlasy a pauzy. Rozpracovaný dialog si ulož zvlášť do TXT."
+                  >
+                    TXT preserves words, speakers and pauses. Save your own dialogue separately as TXT.
+                  </p>
+                </details>
+              </div>
+              <div id="invalid" role="status"></div>
+              <div class="row transport">
+                <button type="button" class="primary grow" id="play"></button>
+                <select id="speed">
+                  <option>0.75×</option>
+                  <option selected>1×</option>
+                  <option>1.15×</option>
+                  <option>1.3×</option>
+                </select>
+              </div>
+              <div class="waveform" id="wavebox">
+                <canvas id="wave" aria-hidden="true"></canvas><span class="playhead" id="cursor"></span>
+              </div>
+              <div class="row fine"><span id="clock"></span></div>
+              <details>
+                <summary data-cs="Rádio a porovnání hlasů">Radio effects and voice comparison</summary>
+                <div class="row">
+                  <label for="noise" data-cs="Šum pilota">Pilot static</label>
+                  <input id="noise" class="grow" type="range" min="0" max="125" value="65"><output
+                    id="percent"
+                    for="noise"
+                    >65%</output
+                  >
+                </div>
+                <label
+                  ><input type="checkbox" id="tail" checked>
+                  <span data-cs="Krátké zašumění při předání slova a na konci vysílání pilota"
+                    >Static at handovers and at the end of pilot transmissions</span>
+                  </label
+                >
+                <div class="row"><button type="button" id="compare"></button></div>
+              </details>
+              <div class="row">
+                <h3 data-cs="Přepis">Transcript</h3>
+                <small data-cs="Kliknutím na slovo spustíš poslech od něj."
+                  >Select a word to listen from there.</small
+                >
+              </div>
+              <label
+                ><input type="checkbox" id="subs">
+                <span data-cs="Český překlad">Czech subtitles</span></label
+              >
+              <div id="transcript"></div>
+            </section>
+          </div>
+        </section>
+        <details id="paletteBox" class="panel paletteBox">
+          <summary data-cs="Barvy osmibitového Atari · vlastní paleta">
+            Atari 8-bit colours · custom palette
+          </summary>
+          <p
+            data-cs="Barvy můžeš převzít z emulátoru. Vyber paletu se 256 barvami ve formátu RGB (768 bajtů) nebo textový seznam 256 barev RGB či HEX. Stránka si zapamatuje jen sedm použitých barev."
+          >
+            Match your emulator by choosing a 256-colour RGB palette (768 bytes) or a text list of 256
+            RGB or HEX colours. The page remembers only the seven colours it uses.
+          </p>
+          <div class="row">
+            <input id="paletteFile" type="file" hidden><button
+              type="button"
+              id="paletteOpen"
+              data-cs="Načíst paletu"
+            >
+              Load palette</button>
+            <button type="button" id="paletteReset" data-cs="Vrátit výchozí barvy">
+              Restore defaults</button>
+            <span role="status" id="paletteStatus"></span>
+          </div>
+          <div class="row" id="swatches"></div>
+        </details>
+        <section class="story">
+          <div>
+            <div class="tag" data-cs="PROČ TAHLE STRÁNKA VZNIKLA">WHY I MADE THIS</div>
+            <h2 data-cs="Když Atari promluvilo">When my Atari spoke</h2>
+            <p
+              class="museum reminder"
+              data-cs="Malé interaktivní muzeum osmibitového Atari a jeho původní technologie řeči z roku 1985."
+            >
+              A little interactive museum of the 8-bit Atari and the original speech technology from
+              1985.
+            </p>
+          </div>
+          <p
+            data-cs="Dodnes si pamatuju, jak věž vydala pokyn a ze šumu se ozvalo pilotovo „Roger“. Najednou to nebyly jen tečky na radaru. V těch letadlech jako by někdo seděl. Na osmibitovém Atari to pro mě byla technologická bomba. Podobný zážitek mi většina her nabídla až v éře šestnáctibitů. Tahle stránka je pro každého, komu ten hlas taky utkvěl v paměti."
+          >
+            I still remember the tower giving an instruction and the pilot’s “Roger” coming back through
+            the static. Suddenly those dots on the radar felt like aircraft with people in them. Hearing
+            that on my 8-bit Atari blew me away. Most games only gave me that feeling years later, in the
+            16-bit era. I made this for everyone who still remembers that voice.
+          </p>
+        </section>
+      </main>
+      <footer>
+        <span data-cs="Neoficiální fanouškovský projekt bez spojení s držiteli práv. Pouze pro zábavu."
+          >Unofficial fan project. Independent of the rights holders. For entertainment only.</span>
+        <br>Kennedy Approach · MicroProse, 1985 &nbsp; / &nbsp;
+        <span data-cs="Verze pro Atari">Atari version</span> · Edward N. Hill, Jr. &nbsp; / &nbsp;
+        Software Speech · Electronic Speech Systems, 1984
+        <p id="credits">
+          <span data-cs="Rádiový přehrávač vytvořili">Radio player by</span> Petr Škaloud (<a
+            href="https://github.com/ByPS128?tab=repositories"
+            target="_blank"
+            rel="noopener noreferrer"
+            >ByPS128</a
+          >) <span data-cs="a">and</span> Codex Astra 6.2 xhigh.
+        </p>
+      </footer>
+    </div>
+    <script type="text/plain" id="engine">
+// roles.js
+const VoiceRole=Object.freeze({NORMAL:"n",TOWER:"t",PILOT:"p"}),voiceRoles=Object.freeze([VoiceRole.NORMAL,VoiceRole.TOWER,
+VoiceRole.PILOT]);
+// crc.js
+const crcTable=Uint32Array.from({length:256},(t,f)=>{for(let r=0;r<8;r++)f=f>>>1^(f&1?3988292384:0);return f>>>0});function crc32(t){
+let f=4294967295;for(const r of t)f=f>>>8^crcTable[(f^r)&255];return(f^4294967295)>>>0}
+// game.js
+const fail=i=>{throw Error(i)},u16=(i,a)=>i[a]|i[a+1]<<8;function sha256Bytes(i){const a=ArrayBuffer.isView(i)?new Uint8Array(
+i.buffer,i.byteOffset,i.byteLength):new Uint8Array(i),t=new Uint32Array([1779033703,3144134277,1013904242,2773480762,1359893119,
+2600822924,528734635,1541459225]),e=[1116352408,1899447441,3049323471,3921009573,961987163,1508970993,2453635748,2870763221,
+3624381080,310598401,607225278,1426881987,1925078388,2162078206,2614888103,3248222580,3835390401,4022224774,264347078,604807628,
+770255983,1249150122,1555081692,1996064986,2554220882,2821834349,2952996808,3210313671,3336571891,3584528711,113926993,338241895,
+666307205,773529912,1294757372,1396182291,1695183700,1986661051,2177026350,2456956037,2730485921,2820302411,3259730800,3345764771,
+3516065817,3600352804,4094571909,275423344,430227734,506948616,659060556,883997877,958139571,1322822218,1537002063,1747873779,
+1955562222,2024104815,2227730452,2361852424,2428436474,2756734187,3204031479,3329325298],s=a.length,x=new Uint8Array(Math.
+ceil((s+9)/64)*64),c=new DataView(x.buffer);x.set(a),x[s]=128,c.setUint32(x.length-8,Math.floor(s/536870912)),c.setUint32(
+x.length-4,s*8);const f=(r,h)=>r>>>h|r<<32-h,n=new Uint32Array(64);for(let r=0;r<x.length;r+=64){for(let o=0;o<16;o++)n[o]=
+c.getUint32(r+4*o);for(let o=16;o<64;o++){const p=n[o-15],l=n[o-2];n[o]=n[o-16]+(f(p,7)^f(p,18)^p>>>3)+n[o-7]+(f(l,17)^f(
+l,19)^l>>>10)}let[h,b,u,m,d,y,k,w]=t;for(let o=0;o<64;o++){const p=w+(f(d,6)^f(d,11)^f(d,25))+(d&y^~d&k)+e[o]+n[o],l=(f(
+h,2)^f(h,13)^f(h,22))+(h&b^h&u^b&u);w=k,k=y,y=d,d=m+p|0,m=u,u=b,b=h,h=p+l|0}[h,b,u,m,d,y,k,w].forEach((o,p)=>t[p]+=o)}return Array.
+from(t,r=>r.toString(16).padStart(8,"0")).join("")}async function sha256(i){if(!globalThis.crypto?.subtle)return sha256Bytes(
+i);const a=await crypto.subtle.digest("SHA-256",i);return Array.from(new Uint8Array(a),t=>t.toString(16).padStart(2,"0")).
+join("")}class Cpu6502{constructor(a){this.m=a,this.a=this.x=this.y=0,this.sp=255,this.p=48,this.pc=0}push(a){this.m[256+
+this.sp]=a,this.sp=this.sp-1&255}pop(){return this.sp=this.sp+1&255,this.m[256+this.sp]}push16(a){this.push(a>>8),this.push(
+a)}pop16(){return this.pop()|this.pop()<<8}byte(){const a=this.m[this.pc];return this.pc=this.pc+1&65535,a}word(){return this.
+byte()|this.byte()<<8}nz(a){return a&=255,this.p=this.p&125|a&128|(a?0:2),a}carry(a){this.p=this.p&254|Number(a)}cmp(a,t){
+this.carry(a>=t),this.nz(a-t)}add(a){const t=this.a,e=t+a+(this.p&1);this.carry(e>255),this.p=this.p&191|(~(t^a)&(t^e)&128)>>
+1,this.a=this.nz(e)}shift(a,t){const e=this.p&1;return a<2?(this.carry(t>=128),this.nz(2*t+(a?e:0))):(this.carry(!!(t&1)),
+this.nz((t>>1)+(a===3?128*e:0)))}addr(a){const t=this.m;let e;switch(a){case 0:return e=this.byte()+this.x&255,t[e]|t[e+
+1&255]<<8;case 1:return this.byte();case 2:return e=this.pc,this.byte(),e;case 3:return this.word();case 4:return e=this.
+byte(),(t[e]|t[e+1&255]<<8)+this.y&65535;case 5:return this.byte()+this.x&255;case 6:return this.word()+this.y&65535;case 7:
+return this.word()+this.x&65535}}run(a,t,e=1e5){this.pc=a;const s=this.m;for(;this.pc!==t;){--e<0&&fail("cpu");const x=this.
+byte(),c=x>>5,f=x>>2&7;let n,r;if((x&3)===1){switch(n=this.addr(f),r=s[n],c){case 0:this.a=this.nz(this.a|r);break;case 1:
+this.a=this.nz(this.a&r);break;case 2:this.a=this.nz(this.a^r);break;case 3:this.add(r);break;case 4:s[n]=this.a;break;case 5:
+this.a=this.nz(r);break;case 6:this.cmp(this.a,r);break;case 7:this.add(r^255);break}continue}if((x&31)===16){r=this.byte()<<
+24>>24,!!(this.p&[128,64,1,2][x>>6])==!!(x&32)&&(this.pc=this.pc+r&65535);continue}if((x&3)===2&&(c<4||c>=6)&&f&1){n=this.
+addr(f),s[n]=c<4?this.shift(c,s[n]):this.nz(s[n]+(c===6?-1:1));continue}switch(x){case 10:case 42:case 74:case 106:this.
+a=this.shift(c,this.a);break;case 32:n=this.word(),this.push16(this.pc-1),this.pc=n;break;case 96:this.pc=this.pop16()+1&
+65535;break;case 64:this.p=this.pop(),this.pc=this.pop16();break;case 76:this.pc=this.word();break;case 108:n=this.word(),
+this.pc=s[n]|s[n&65280|n+1&255]<<8;break;case 8:this.push(this.p|48);break;case 40:this.p=this.pop();break;case 72:this.
+push(this.a);break;case 104:this.a=this.nz(this.pop());break;case 24:this.carry(!1);break;case 56:this.carry(!0);break;case 88:
+this.p&=251;break;case 120:this.p|=4;break;case 184:this.p&=191;break;case 216:this.p&=247;break;case 36:case 44:r=s[this.
+addr(f)],this.p=this.p&61|r&192|(r&this.a?0:2);break;case 136:this.y=this.nz(this.y-1);break;case 200:this.y=this.nz(this.
+y+1);break;case 202:this.x=this.nz(this.x-1);break;case 232:this.x=this.nz(this.x+1);break;case 138:this.a=this.nz(this.
+x);break;case 152:this.a=this.nz(this.y);break;case 170:this.x=this.nz(this.a);break;case 168:this.y=this.nz(this.a);break;case 154:
+this.sp=this.x;break;case 186:this.x=this.nz(this.sp);break;case 132:case 148:case 140:s[this.addr(f)]=this.y;break;case 134:case 142:
+s[this.addr(f)]=this.x;break;case 150:s[this.byte()+this.y&255]=this.x;break;case 160:this.y=this.nz(this.byte());break;case 162:
+this.x=this.nz(this.byte());break;case 164:case 172:case 180:case 188:this.y=this.nz(s[this.addr(f)]);break;case 166:case 174:
+this.x=this.nz(s[this.addr(f)]);break;case 182:this.x=this.nz(s[this.byte()+this.y&255]);break;case 190:this.x=this.nz(s[this.
+word()+this.y&65535]);break;case 192:this.cmp(this.y,this.byte());break;case 196:case 204:this.cmp(this.y,s[this.addr(f)]);
+break;case 224:this.cmp(this.x,this.byte());break;case 228:case 236:this.cmp(this.x,s[this.addr(f)]);break;case 234:break;default:
+fail("cpu")}}}}const packedHash="2df45438d48d00327d8096f49c2cf62a4e02cfffc8240e8490a90ba53b65d830",dictHash="44c744816dd\
+5aa0bb98fadf9c858f389915724873d317bccdbf8925106b3205b",speechProfiles={4:[31411,"52f6a1e6c1486b17a48403af7e548ee265d8097\
+6494d1dbc45fb7b50e8c2e662","f21de64486bbd62523ddc5c626c192973ebba35f17d47aab5e109e5c677e9a90"],39:[31414,"4afbf41a72a1db\
+882e79237c50ac004b696f95831d7c4b2e1b7f188e94d1628a","8e0b5d14340b84f1c26637c3f62ff28628b1c20be080da988c8e421f58c3eca5"]},
+expectedVoiceHashes=["d9ebce5c5d202f2b610341dfc5541c937eb9ac76bbb760318e27f0e247ec1ea4","ee50d79dd3690a9e8a4779bcbfc990a\
+47f04be31d66fcb39e32333d711bb069c","e4645d36095c0230741bd213d0ef69d740a45d373c7033b83908937ba67295e4"];function loadXexSegments(i,a,t){
+for(let e=0;e<a.length;){const s=u16(a,e);if(s===65535){e+=2;continue}const x=u16(a,e+2),c=x-s+1;e+=4,(c<=0||e+c>a.length)&&
+fail("format"),i.set(a.subarray(e,e+c),s),e+=c,t&&s===738&&t(u16(i,s),4660)}}function unpackExecutable(i){const a=new Uint8Array(
+65536),t=(e,s)=>{const x=new Cpu6502(a);x.push16(s-1),x.run(e,s,3e6)};return loadXexSegments(a,i,t),t(u16(a,736),34031),
+a}function readAtariDosFiles(i,a){const t=e=>{const s=16+(e-1)*128;return(e<1||s+128>a.length)&&fail("format"),a.subarray(
+s,s+128)};for(const e of["V","S"]){let s=!1;for(let x=0;x<64;x++){const c=t(361+(x>>3)).subarray(x%8*16);if(!c[0]||c[0]&
+128||String.fromCharCode(...c.subarray(5,16)).trim()!==e)continue;const f=new Set,n=[];let r=u16(c,3);for(;r;){const h=t(
+r);(f.has(r)||h[127]>125)&&fail("format"),f.add(r),n.push(...h.subarray(0,h[127])),r=(h[125]&3)*256+h[126]}loadXexSegments(
+i,Uint8Array.from(n)),s=!0;break}s||fail("layout")}}async function readGameImage(i,a){let t=new Uint8Array(65536),e;const s=await sha256(
+i);if(/\.bin$/i.test(a)&&i.length===65536)t=i,e="RAM";else if(u16(i,0)===65535)s===packedHash?(t=unpackExecutable(i),e="\
+XEX · packed"):(loadXexSegments(t,i),e="XEX");else if(u16(i,0)===662&&u16(i,4)===128){const r=i.subarray(400,41725);if(await sha256(
+r)===packedHash)t=unpackExecutable(r),e="ATR · K-file";else{for(let h=8179;h+9920<=i.length;h++)if(!(u16(i,h)!==180||u16(
+i,h+2)!==794||u16(i,h+4)!==192)&&await sha256(i.subarray(h,h+9919))===dictHash){t.set(i.subarray(h-39232+31053,h+9920),31053),
+e="ATR · linear";break}e||(readAtariDosFiles(t,i),e="ATR · Atari DOS")}}else fail("format");const x=t[35352],c=speechProfiles[x];
+c||fail("layout");const f=Uint8Array.of(...t.subarray(31053,31060),...t.subarray(31411,31462));(await sha256(t.subarray(
+35344,36715))!==c[1]||await sha256(f)!==c[2]||await sha256(t.subarray(39232,49151))!==dictHash)&&fail("layout");const n=new Uint8Array(
+65536);for(const[r,h]of[[31053,31060],[31411,31462],[35344,36715],[39232,49152]])n.set(t.subarray(r,h),r);return n[151]=
+64,n[152]=153,{ram:n,info:{kind:e,digest:s,page:x,entry:c[0]}}}function emulateSpeech(i,a,t,e=null){const s=i.slice(),x=speechProfiles[s[35352]][0];
+if(voiceRoles[t]!==VoiceRole.NORMAL){const n=new Cpu6502(s);n.a=128+t,n.run(x,x+48,50)}const c=new Cpu6502(s);c.a=a,c.push16(
+4659),c.run(36494,4660);const f=[];for(let n=0;s[16]&&((n>12e3||f.length>1e5)&&fail("cpu"),s[534]!==165);n++){if(s[534]===
+16){const r=u16(s,35351),h=s[136];e&&e(Array.from(s.subarray(r,r+h),b=>(b>>1)-7),s[138],f.length);for(let b=0;b<h;b++)f.
+push((s[r+b]>>1)-7);for(let b=h-1;b>=0;b--)f.push((s[r+b]>>1)-7)}else s[534]!==115&&fail("cpu");for(let r=0;r<s[138];r++)
+f.push(0);c.sp=255,c.push16(4660),c.push(c.p),c.push(c.a),c.run(35511,4660)}return f}function i0(i){let a=1,t=1;for(let e=1;e<
+24;e++)a*=i*i/(4*e*e),t+=a;return t}const resamplingFilter=(()=>{const i=new Float64Array(8821);let a=0;for(let t=-4410;t<=
+4410;t++){const e=Math.PI*t/441;a+=i[t+4410]=(t?Math.sin(e)/e:1)*i0(5*Math.sqrt(1-(t/4410)**2))/i0(5)}return i.map(t=>441*
+t/a)})();function resampleSpeech(i){let a=0;const t=i.map(s=>{const x=.9767735986541729*s,c=x+a;return a=-x+.9535471973083459*
+c,c}),e=new Int16Array(Math.ceil(t.length*441/185));for(let s=0;s<e.length;s++){const x=s*185+4410,c=Math.min(t.length-1,
+Math.floor(x/441));let f=0;for(let n=Math.max(0,Math.ceil((x-8820)/441));n<=c;n++)f+=t[n]*resamplingFilter[x-n*441];e[s]=
+Math.max(-31500,Math.min(31500,Math.round(f*3300)))}return e}async function buildVoiceBanks(i,a,t){const{ram:e,info:s}=await readGameImage(
+i,a),x=[];for(const c of voiceRoles.keys()){const f=[];for(let h=0;h<45;h++)f.push(resampleSpeech(emulateSpeech(e,h,c))),
+t(c*45+h+1);const n=new Int16Array(f.reduce((h,b)=>h+b.length,0));let r=0;for(const h of f)n.set(h,r),r+=h.length;await sha256(
+n)!==expectedVoiceHashes[c]&&fail("mismatch"),x.push({data:n,lengths:f.map(h=>h.length)})}return{sets:x,info:s,greeting:greetingParts(
+e),title:titleGreeting(e)}}
+const introScores=[[[["h",20,1750,3100,0.68],["h",47,1300,3560,0.32],["v",[0,139,410,1950,2510,0.48],[27,157,595,1780,2490,1],[102,161,605,1750,2500,1],[137,158,490,1760,2480,0.87],[154,155,255,1600,2400,0.56,1],[205,150,255,1590,2400,0.52,1],[230,148,430,1680,2500,0.76],[270,145,460,1610,2480,0.72],[295,141,350,1720,2540,0.32]],["s",32],["h",12,2520,4490,0.36],["v",[0,139,370,1760,2520,0.44],[22,145,315,2190,2780,0.86],[95,142,282,2290,2870,0.85],[150,131,290,2280,2850,0.25]],["s",26]],[7,"20:2:18/16 1:28:39/8 11:14:20/6 3:26:48/18"]],[[["v",[0,127,380,1460,2460,0.35],[37,131,490,1420,2440,0.74],[82,128,445,1130,2370,0.55],[97,127,340,970,2300,0.14]],["s",67],["h",14,820,3800,0.47],["h",42,900,2980,0.32],["v",[0,139,330,1120,1500,0.35,0,1],[60,145,380,1190,1480,0.85,0,1],[102,142,466,990,1850,0.94,0,0.45],[144,137,510,920,2320,1],[220,122,416,800,2350,0.91],[268,113,325,815,2300,0.67],[292,108,325,1170,2310,0.18]],["s",42],["h",13,2000,4200,0.56],["h",134,2020,3870,0.46],["s",47]],[19,"12:15:26/11 19:0:19/12 19:22:36/9 23:5:25/16"]]];
+// greeting.js
+function scoreFrames(o){const l=[];let a=1785,r=0,t=!1;const e=()=>(a=Math.imul(a,1664525)+1013904223>>>0,a/2147483648-1);
+function f(h,i,n){const s=Math.sqrt(h.reduce((p,v)=>p+v*v,0)/h.length)||1,u=h.map(p=>Math.max(-7,Math.min(8,Math.round(p*
+n/s))));u[1]=u[0],l.push({half:u,gap:i,section:r,voiced:t})}for(const[h,...i]of o)if(r++,t=h==="v",h==="s"){let n=Math.round(
+9250*i[0]/1e3);for(;n>=18;){const s=Math.min(136,n);f(Array(8).fill(0),s-16,0),n-=s}}else if(h==="h"){const[n,s,u,p]=i,v=Math.
+max(1,Math.round(n*9250/52e3));for(let m=0;m<v;m++){const M=Array(24).fill(0);for(let g=s;g<u;g+=111){const y=e(),d=e()*
+Math.PI;for(let b=0;b<24;b++)M[b]+=y*Math.cos(2*Math.PI*g*b/9250+d)}f(M,2+Math.floor((e()+1)*2),p*2.8*(n>60?Math.min(1,(v-
+m)/4):1))}}else for(let n=0;n<i.at(-1)[0];){const s=i.findIndex(k=>k[0]>n),u=i[s-1],p=i[s],v=(n-u[0])/(p[0]-u[0]),[m,M,g,
+y,d,b,x]=Array.from({length:7},(k,R)=>(u[R+1]||0)*(1-v)+(p[R+1]||0)*v),w=Math.round(9250/m),A=24,E=Array(A).fill(0),P=[[
+0,130,.3],[M,126,1],[g*.95,146,(g<1250?.48:.43)*(1-.83*b)*1.1],[y*.94,162,(.21+.41*x)*(1-.85*b)*.64],[375,122,.35]];for(let k=0;k<
+A;k++){const R=k*9250/(2*A),j=P.reduce((S,[I,q,C])=>S+C*Math.exp(-.5*((R-I)/q)**2),0);for(let S=0;S<A;S++)E[S]+=j*Math.cos(
+Math.PI*k*(S+.5)/A)*(k%2?-1:1)}f(E,w-2*A,d*2.85),n+=1e3*w/9250}return l}function collectUnits(o){const c=Array.from({length:40},
+(a,r)=>{const t=[];return emulateSpeech(o,r,voiceRoles.indexOf(VoiceRole.NORMAL),(e,f)=>{f&&t.push({half:e,gap:f})}),t}),
+l=new Map;for(const a of c)for(const{half:r}of a)r.length===24&&l.set(r.join(","),r);return{words:c,library:Array.from(l.
+values(),describePulse)}}const bound=(o,c,l)=>Math.min(l,Math.max(c,o));function guide(o,[c,l]){const a=[],r=o.words[c];
+for(const t of l.split(" ")){const e=/^(\d+):(\d+):(\d+)(?:\/(\d+))?$/.exec(t);if(!e)throw Error(t);const[,f,h,i,n]=e,s=o.
+words[f].slice(+h,+i),u=n?+n:s.length;if(!s.length||s.length!==i-h)throw Error(t);for(let p=0;p<u;p++)a.push(s[Math.floor(
+(p+.5)*s.length/u)])}return a.map((t,e)=>{const f=r[Math.floor((e+.5)*r.length/a.length)],h=i=>i.gap+2*i.half.length;return{
+half:t.half,period:.81*h(f)+.19*h(t)}})}const basis=Array.from({length:15},(o,c)=>Array.from({length:24},(l,a)=>Math.cos(
+Math.PI*(c+1)*(23.5-a)/24)));function describePulse(o){const c=basis.map(l=>Math.log(.85+Math.abs(l.reduce((a,r,t)=>a+r*
+o[t],0))*.29));return{halfPulse:o,envelope:c}}function meanSquaredError(o,c){let l=0;for(let a=0;a<o.length;a++){const r=o[a]-
+c[a];l+=r*r}return l/o.length}function fitPulseSequence(o,c,l){let a=[];for(const t of o){const e=describePulse(t.h),f=describePulse(
+t.src.half.slice(-24)),h=n=>meanSquaredError(e.envelope,n.envelope)+.025*meanSquaredError(e.halfPulse,n.halfPulse)+.16*meanSquaredError(
+f.envelope,n.envelope),i=c.library.map(n=>({pulse:n,cost:h(n)})).sort((n,s)=>n.cost-s.cost).slice(0,14);i.push({pulse:f,
+cost:h(f)*.78});for(const n of i){if(n.totalCost=n.cost,n.parent=null,!a.length)continue;let s=1/0;for(const u of a){const p=u.
+totalCost+.044*meanSquaredError(u.pulse.halfPulse,n.pulse.halfPulse);p<s&&(s=p,n.parent=u)}n.totalCost+=s}a=i}let r=a.reduce(
+(t,e)=>t.totalCost<e.totalCost?t:e);for(let t=o.length-1;t>=0;t--){const e=o[t];e.h=e.h.map((f,h)=>bound(Math.round(l*r.
+pulse.halfPulse[h]+(1-l)*f),-7,8)),r=r.parent}}function voiceTrack(o,c,l,a=.56){const r=scoreFrames(o),t=[];for(const s of r)
+t.at(-1)?.[0].section!==s.section&&t.push([]),t.at(-1).push(s);const e=c?guide(c,l):null,f=r.filter(s=>s.voiced).length,
+h=[],i=[];let n=0;for(const s of t){if(!s[0].voiced){const M=s.reduce((y,d)=>y+d.half.length*2+d.gap,0);if(s.every(y=>y.
+half.every(d=>d===0))){h.push([16-bound(Math.round(M/128),1,16),252,[]]);continue}const g=Math.max(1,Math.round(M/64));for(let y=0;y<
+g;y++){const d=s[Math.floor(y*s.length/g)].half,b=Array(8).fill(0);for(let x=1;x<32;x++)b[x>>2]|=bound(d[x<24?x:47-x]+1,
+0,3)<<2*(x&3);h.push([31,248,b])}continue}const u=e?bound(.44+.55*e.length/f*100/greetingSpeed,.78,1.24):.91,p=Math.max(
+2,Math.round(s.length*u)),v=Math.round(p/2.25),m=[];for(let M=0;M<v;M++){const g=(M+.5)/v,y=s[Math.floor(g*s.length)],d=(n+
+g*s.length)/f,b=Math.round((M+1)*p/v)-Math.round(M*p/v),x=e?e[Math.min(e.length-1,Math.floor(d*e.length))]:null,w=bound(
+Math.round(38+2.5*(y.gap-17)+12*(d-.5)),12,77),A=x?bound(Math.round(.64*(x.period-48)+.36*w),10,77):w;m.push({h:y.half,src:x,
+gap:A,n:b})}c&&fitPulseSequence(m,c,a);for(const[M,{h:g,gap:y,n:d}]of m.entries()){const b=m[Math.max(0,M-1)].gap,x=m[Math.
+min(m.length-1,M+1)].gap,w=bound(Math.round((x-b)/(2*d)),-6,6),A=bound(Math.round(y-w*(d-1)/2),10-Math.min(0,w*(d-1)),77-
+Math.max(0,w*(d-1)));i.push(2*A+1,16-d<<4|pitchSteps.indexOf(w*2));const E=[g[0]+7<<4];for(let P=2;P<g.length;P+=2)E.push(
+g[P]+7|g[P+1]+7<<4);h.push([160-d,250,E])}n+=s.length}return h.at(-1)[0]|=32,{pitch:i,commands:h}}function packTracks(o){
+const c=Array(4*o.length).fill(0),l=new Map;function a(r,t){if(t>65535)throw Error("offset");c[r]=t&255,c[r+1]=t>>8}for(const[
+r,t]of o.entries()){a(4*r,c.length),c.push(...t.pitch),a(4*r+2,c.length),t.start=c.length;for(const[e,f]of t.commands)c.
+push(e,f,0,0)}for(const r of o)for(const[t,[,,e]]of r.commands.entries()){if(!e.length)continue;const f=e.join(",");l.has(
+f)||(l.set(f,c.length),c.push(...e)),a(r.start+4*t+2,l.get(f))}if(c.length>14669)throw Error("dictionary");return Uint8Array.
+from(c)}const pitchSteps=[-12,-10,-8,-6,-4,-2,-1,0,1,2,4,6,8,10,12,14];function readNative(o,c,l){let a=u16(o,4*c),r=u16(
+o,4*c+2);const t=Array(513).fill(0);for(;r+3<o.length;r+=4){const e=o[r],f=o[r+1],h=u16(o,r+2),i=16-(e&15);let n=[],s=0,
+u=i,p=0;if(f===252)s=128;else if(f===248){for(let m=0;m<32;m++)n.push((o[h+(m>>2)]>>2*(m&3)&3)-1);n[0]=n[1]}else if(f===
+250){if(o[a+1]>>4!==16-i)throw Error("ticks");s=(o[a]>>1)+[0,-10,50][l],p=pitchSteps[o[a+1]&15]/2,a+=2,voiceRoles[l]===VoiceRole.
+PILOT&&u--;for(let m=0;m<8*(1+(e>>6));m++)n.push((o[h+(m>>1)]>>4*(m&1)&15)-7);n[0]=n[1]}else throw Error("command");const v=[
+...n,...n.slice().reverse()];for(;u-- >0;)t.push(...v,...Array(f===250?Math.max(2,Math.floor(s)):s).fill(0)),s+=p;if(e&32)
+return t}throw Error("end")}function mountSpeechBank(o,c){const l=o.slice();return l.set(c,16384),l[151]=0,l[152]=64,l}function playNativeEntry(o,c,l,a){
+const r=readNative(o,l,a);if(!c)return resampleSpeech(r);const t=emulateSpeech(c,l,a);return(t.length!==r.length||t.some(
+(e,f)=>e!==r[f]))&&fail("mismatch"),resampleSpeech(t)}const titleLead=[["h",42,900,3800,.18],["v",[0,134,270,1230,2450,.25],
+[35,153,405,1830,2500,1],[88,158,445,1910,2510,1],[107,154,395,1890,2480,.4]],["h",105,3320,4500,.33],["v",[0,139,360,2130,
+2580,.48],[34,143,420,2040,2570,1],[100,137,452,1920,2500,.91],[144,130,370,1660,2350,.25]],["h",101,3200,4510,.31],["s",
+67]];function titleGreeting(o){const c=[...introScores.map(([e])=>e),titleLead],l=packTracks(c.map(e=>voiceTrack(e,null))),
+a=o?mountSpeechBank(o,l):null,r=voiceRoles.indexOf(VoiceRole.TOWER);return{parts:[2,0,1].map(e=>playNativeEntry(l,a,e,r))}}
+const greetingSpeed=90;function greetingParts(o){const c=collectUnits(o),l=introScores.map(([e,f])=>{const h=e.map(([i,...n])=>i===
+"v"?[i,...n.map(([s,...u])=>[s*100/greetingSpeed,...u])]:[i,n[0]*100/greetingSpeed,...n.slice(1)]);return voiceTrack(h,c,
+f)}),a=packTracks(l),r=mountSpeechBank(o,a),t={};for(const[e,f]of voiceRoles.entries())t[f]=l.map((h,i)=>playNativeEntry(
+a,r,i,e));return{voices:t}}
+// archive.js
+async function unpackZip(c,n,h){const s=[];let d=33554432,m=0;async function l(e,M,p){if((++m>300||p>3)&&fail("large"),u16(
+e,0)!==19280){(!p||/\.(atr|xex|bin)$/i.test(M))&&s.push({name:M,bytes:e});return}const A=new DataView(e.buffer,e.byteOffset,
+e.byteLength),i=o=>A.getUint32(o,!0);let t=e.length-22;for(;t>=Math.max(0,e.length-65557)&&(i(t)!==101010256||t+22+u16(e,
+t+20)!==e.length);)t--;(t<Math.max(0,e.length-65557)||i(t+4)!==0)&&fail("archive");let a=i(t+16),O=u16(e,t+10);O>1e3&&fail(
+"large");for(let o=0;o<O;o++){i(a)!==33639248&&fail("archive");const S=u16(e,a+10),B=u16(e,a+8),T=i(a+16),k=i(a+20),r=i(
+a+24),D=u16(e,a+28),u=i(a+42),w=new TextDecoder().decode(e.subarray(a+46,a+46+D));if(a+=46+D+u16(e,a+30)+u16(e,a+32),!/\.(zip|atr|xex|bin)$/i.
+test(w)||w.startsWith("__MACOSX/"))continue;(B&1||i(u)!==67324752||![0,8].includes(S))&&fail("archive"),(r>16*1024*1024||
+(d-=r)<0)&&fail("large");const x=u+30+u16(e,u+26)+u16(e,u+28);x+k>e.length&&fail("archive");let f=e.subarray(x,x+k);if(S===
+8){globalThis.DecompressionStream||fail("browser");const z=new Blob([f]).stream().pipeThrough(new DecompressionStream("d\
+eflate-raw")).getReader();f=new Uint8Array(r);let g=0;for(;;){const{value:v,done:U}=await z.read();if(U)break;g+v.length>
+r&&(await z.cancel(),fail("archive")),f.set(v,g),g+=v.length}g!==r&&fail("archive")}(f.length!==r||h(f)!==T)&&fail("arch\
+ive"),await l(f,w,p+1)}}return await l(c,n,0),s.length||fail("empty"),s}let candidates=[];self.onmessage=async c=>{try{if(c.
+data.titleOnly){postMessage({title:titleGreeting()});return}const{bytes:n,name:h,index:s}=c.data;if(n&&(candidates=await unpackZip(
+new Uint8Array(n),h,crc32),candidates.length>1)){postMessage({choices:candidates.map(e=>e.name)});return}const{bytes:d,name:m}=candidates[s||
+0],l=await buildVoiceBanks(d,m,e=>{e%5===0&&postMessage({progress:e})});postMessage({result:l},l.sets.map(e=>e.data.buffer))}catch(n){
+postMessage({error:n.message||"format"})}};
+    </script>
+    <script>
+// roles.js
+const VoiceRole=Object.freeze({NORMAL:"n",TOWER:"t",PILOT:"p"}),voiceRoles=Object.freeze([VoiceRole.NORMAL,VoiceRole.TOWER,
+VoiceRole.PILOT]);
+// vocabulary.js
+const greetingWords=[["Kennedy","Kennedy"],["Approach","Approach"]],greetingToken=e=>greetingWords[e][0].toUpperCase(),wordGapMs=100,
+vocabulary=[["Zero","0",0],["One","1",0],["Two","2",0],["Three","3",0],["Four","4",0],["Five","5",0],["Six","6",0],["Sev\
+en","7",0],["Eight","8",0],["Nine","9",0],["United","Volací znak United",1],["American","Volací znak American",1],["De\
+lta","Volací znak Delta",1],["Air France","Volací znak Air France",1],["November","Hláskované N v imatrikulaci",1],[
+"Say heading and altitude","Ohlaste kurz a výšku",2],["This is","Tady …",2],["Emergency","Stav nouze",2],["Minutes f\
+uel","… minut paliva",2],["Roger","Rozumím",2],["Head","Leťte kurzem …",3],["Heading","Kurz …",3],["Holding at",
+"Vyčkáváme u …",3],["Hold","Vyčkávejte",3],["At VOR","U radiomajáku VOR",3],["VOR","Radiomaják VOR",3],["Turnin\
+g left to","Zatáčíme doleva na kurz …",4],["Turning right to","Zatáčíme doprava na kurz …",4],["Turn left to",
+"Zatočte doleva na kurz …",4],["Turn right to","Zatočte doprava na kurz …",4],["Left","Doleva",4],["Right","Doprav\
+a",4],["To","Na / do",4],["At","V / ve výšce / u",4],["Climbing to","Stoupáme do …",5],["Descending to","Klesáme do\
+ …",5],["Climb to","Stoupejte do …",5],["Descend to","Klesejte do …",5],["Thousand feet","… tisíc stop",5],["Cl\
+eared for landing","Přistání povoleno",5],["Silence","Pauza 1/5",6],["Silence","Pauza 2/5",6],["Silence","Pauza 3/5",
+6],["Silence","Pauza 4/5",6],["Silence","Pauza 5/5",6]],dictionaryGroups=[["Numbers","Číslice"],["Call signs","Volací \
+znaky"],["Radio and emergency","Spojení a nouze"],["Heading and holding","Kurz a vyčkávání"],["Turns and prepositio\
+ns","Zatáčení a předložky"],["Altitude and landing","Výška a přistání"],["Pauses","Pauzy"]],dictionaryEntries=[
+...vocabulary,...greetingWords.map(([e,n])=>[e,n,dictionaryGroups.length])],nativeSpokenCount=40,firstGreetingId=vocabulary.
+length,isSpokenWord=e=>e>=0&&(e<nativeSpokenCount||e>=firstGreetingId),wordEntry=e=>dictionaryEntries[e],isWordAvailable=e=>!!voiceBanks&&
+Number.isInteger(e)&&e>=0&&e<dictionaryEntries.length,wordAudio=(e,n)=>n<firstGreetingId?voiceBanks[e][n]:greetingBank.voices[e][n-
+firstGreetingId];
+// presets.js
+const dialogues=[{title:["November 241 · Left hold at VOR, 3,000 ft","November 241 · Levý okruh u VOR ve 3 000 ft"],transmissions:[
+["T 0E 02 04 01 1C 00 09 00 2A 17 1E 18 21 03 26 [0.6s]","November 241, zatočte vlevo na kurz 090. Vyčkávejte v levém ok\
+ruhu u VOR ve výšce 3 000 stop."],["P 13 [2s]","Rozumím."],["P 10 0E 02 04 01 15 20 19 21 03 26 [3s]","Tady November \
+241. Míříme k VOR ve výšce 3 000 stop."],["P 10 0E 02 04 01 16 19 21 03 26","Tady November 241. Vyčkáváme u VOR ve \
+výšce 3 000 stop."]]},{title:["Delta 412 · Left turn and climb","Delta 412 · Zatáčka vlevo a stoupání"],transmissions:[
+["T 0C 04 01 02 1C 00 09 00 2A 24 04 26 [0.5s]","Delta 412, zatočte vlevo na kurz 090 a stoupejte do 4 000 stop."],["P \
+13 [1.5s]","Rozumím."],["P 10 0C 04 01 02 1A 00 09 00 2A 22 04 26 [2s]","Tady Delta 412. Zatáčíme vlevo na kurz 090 a s\
+toupáme do 4 000 stop."],["P 0C 04 01 02 15 00 09 00 21 04 26","Delta 412, kurz 090, výška 4 000 stop."]]},{title:["A\
+merican 137 · Right turn and descent","American 137 · Zatáčka vpravo a klesání"],transmissions:[["T 0B 01 03 07 1D\
+ 02 07 00 2A 25 02 26 [0.6s]","American 137, zatočte vpravo na kurz 270 a klesejte do 2 000 stop."],["P 13 [1.5s]","Roz\
+umím."],["P 10 0B 01 03 07 1B 02 07 00 2A 23 02 26 [2s]","Tady American 137. Zatáčíme vpravo na kurz 270 a klesáme do 2\
+ 000 stop."],["T 0B 01 03 07 0F [0.6s]","American 137, ohlaste kurz a výšku."],["P 0B 01 03 07 15 02 07 00 21 02 26","\
+American 137, kurz 270, výška 2 000 stop."]]},{title:["United 326 · Heading and altitude check","United 326 · Kontrol\
+a kurzu a výšky"],transmissions:[["T 0A 03 02 06 0F [0.7s]","United 326, ohlaste kurz a výšku."],["P 10 0A 03 02 06 \
+15 01 08 00 21 04 26 [1s]","Tady United 326, kurz 180, výška 4 000 stop."],["T 0A 03 02 06 14 01 05 00 [0.5s]","United\
+ 326, leťte kurzem 150."],["P 13 [1s]","Rozumím."],["P 0A 03 02 06 1A 01 05 00","United 326, zatáčíme vlevo na kurz 15\
+0."]]},{title:["Air France 123 · Descent and landing","Air France 123 · Klesání až k přistání"],transmissions:[[
+"T 0D 01 02 03 25 02 26 [0.6s]","Air France 123, klesejte do 2 000 stop."],["P 13 [1s]","Rozumím."],["P 0D 01 02 03 23 \
+02 26 [2.5s]","Air France 123, klesáme do 2 000 stop."],["T 0D 01 02 03 27 [0.5s]","Air France 123, přistání povoleno."],
+["P 13 2A 0D 01 02 03","Rozumím, Air France 123."]]},{title:["United 508 · Right hold at VOR","United 508 · Pravý okru\
+h u VOR"],transmissions:[["T 0A 05 00 08 17 1F 18 21 05 26 [0.5s]","United 508, vyčkávejte v pravém okruhu u VOR ve výšc\
+e 5 000 stop."],["P 13 [2s]","Rozumím."],["P 0A 05 00 08 15 20 19 2A 22 05 26 [3s]","United 508, míříme k VOR a stoupám\
+e do 5 000 stop."],["P 10 0A 05 00 08 16 19 21 05 26 [0.7s]","Tady United 508. Vyčkáváme u VOR ve výšce 5 000 stop."],
+["T 13","Rozumím."]]},{title:["November 615 · Leaving the hold","November 615 · Odlet z vyčkávání"],transmissions:[
+["P 10 0E 06 01 05 16 19 21 03 26 [1.2s]","Tady November 615. Vyčkáváme u VOR ve výšce 3 000 stop."],["T 0E 06 01 0\
+5 14 02 04 00 2A 24 05 26 [0.6s]","November 615, leťte kurzem 240 a stoupejte do 5 000 stop."],["P 13 [1.5s]","Rozumím."],
+["P 0E 06 01 05 15 02 04 00 2A 22 05 26","November 615, kurz 240, stoupáme do 5 000 stop."]]},{title:["Delta 089 · Two \
+heading changes","Delta 089 · Dvě změny kurzu"],transmissions:[["T 0C 00 08 09 1D 01 03 05 [0.6s]","Delta 089, zatočt\
+e vpravo na kurz 135."],["P 13 2A 1B 01 03 05 [2s]","Rozumím, zatáčíme vpravo na kurz 135."],["T 0C 00 08 09 1C 00 0\
+6 00 [0.6s]","Delta 089, zatočte vlevo na kurz 060."],["P 13 [1s]","Rozumím."],["P 0C 00 08 09 1A 00 06 00","Delta 089\
+, zatáčíme vlevo na kurz 060."]]},{key:"american-702-step-descent",title:["American 702 · Step descent","American 70\
+2 · Postupné klesání"],transmissions:[["T 0B 07 00 02 25 04 26 [0.7s]","American 702, klesejte do 4 000 stop."],["P \
+13 2A 23 04 26 [2.5s]","Rozumím, klesáme do 4 000 stop."],["T 0B 07 00 02 25 02 26 [0.7s]","American 702, klesejte do \
+2 000 stop."],["P 13 2A 23 02 26 [2.5s]","Rozumím, klesáme do 2 000 stop."],["P 10 0B 07 00 02 15 00 09 00 21 02 26","\
+Tady American 702, kurz 090, výška 2 000 stop."]]},{title:["United 326 · Seven minutes of fuel","United 326 · Nouze, \
+palivo na sedm minut"],transmissions:[["P 10 0A 03 02 06 11 2B 07 12 [0.6s]","Tady United 326. Stav nouze, palivo na sed\
+m minut."],["T 0A 03 02 06 0F [0.5s]","United 326, ohlaste kurz a výšku."],["P 0A 03 02 06 15 01 08 00 21 02 26 [0.7s]",
+"United 326, kurz 180, výška 2 000 stop."],["T 0A 03 02 06 27 [0.5s]","United 326, přistání povoleno."],["P 13 2A 0\
+A 03 02 06","Rozumím, United 326."]]},{title:["Two flights · Climb and descent","Dva lety · Jeden stoupá, druhý klesá"],
+transmissions:[["T 0C 04 01 02 24 05 26 [0.6s]","Delta 412, stoupejte do 5 000 stop."],["P 13 2A 0C 04 01 02 [1s]","Rozu\
+mím, Delta 412."],["T 0B 01 03 07 25 02 26 [0.6s]","American 137, klesejte do 2 000 stop."],["P 13 2A 0B 01 03 07 [2s]",
+"Rozumím, American 137."],["P 0C 04 01 02 22 05 26 [1s]","Delta 412, stoupáme do 5 000 stop."],["P 0B 01 03 07 23 02 2\
+6","American 137, klesáme do 2 000 stop."]]},{title:["Two flights · Holding and landing","Dva lety · Vyčkávání a přist\
+ání"],transmissions:[["T 0E 02 04 01 17 1E 18 21 03 26 [0.6s]","November 241, vyčkávejte v levém okruhu u VOR ve výšce\
+ 3 000 stop."],["P 13 2A 0E 02 04 01 [1s]","Rozumím, November 241."],["T 0D 01 02 03 27 [0.6s]","Air France 123, přistá\
+ní povoleno."],["P 13 2A 0D 01 02 03 [2.5s]","Rozumím, Air France 123."],["P 0E 02 04 01 16 19 21 03 26 [1s]","Novembe\
+r 241, vyčkáváme u VOR ve výšce 3 000 stop."],["T 0E 02 04 01 14 01 08 00 2A 25 02 26 [0.6s]","November 241, leťte \
+kurzem 180 a klesejte do 2 000 stop."],["P 13 [1s]","Rozumím."],["P 0E 02 04 01 15 01 08 00 2A 23 02 26","November 241,\
+ kurz 180, klesáme do 2 000 stop."]]}],shortExamples=[{title:["Pilot acknowledges · Roger","Pilot potvrzuje · Roger"],
+script:"P 13"},{title:["Heading and altitude exchange","Věž se ptá, pilot hlásí kurz a výšku"],script:`T 0A 03 02\
+ 06 0F [0.6s]
+P 10 0A 03 02 06 15 01 08 00 21 04 26`},{title:["Request heading and altitude","Dotaz na kurz a výšku"],script:"T 0A 0\
+3 02 06 0F"},{title:["Pilot reports heading and altitude","Pilot hlásí kurz a výšku"],script:"P 10 0A 03 02 06 15 01\
+ 08 00 21 04 26"},{title:["Turn and climb instruction","Pokyn k zatáčce a stoupání"],script:"T 0C 04 01 02 1C 00 09 \
+00 24 04 26"},{title:["Pilot turns and climbs","Pilot hlásí zatáčku a stoupání"],script:"P 10 0C 04 01 02 1A 00 09\
+ 00 22 04 26"},{title:["Descent instruction","Pokyn ke klesání"],script:"T 0B 01 03 07 1D 02 07 00 25 02 26"},{title:[
+"Pilot descends","Pilot hlásí klesání"],script:"P 10 0B 01 03 07 1B 02 07 00 23 02 26"},{title:["Hold left","Vyčkává\
+ní vlevo"],script:"T 0E 02 04 01 17 1E 18 21 03 26"},{title:["Hold right","Vyčkávání vpravo"],script:"T 0E 02 04 01\
+ 17 1F 18 21 03 26"},{title:["Pilot holding at VOR","Pilot vyčkává u VOR"],script:"P 10 0E 02 04 01 16 19 21 03 26"},
+{title:["Landing clearance and acknowledgement","Přistání a potvrzení"],script:`T 0D 01 02 03 27 [0.6s]
+P 13`},{title:["Fuel emergency","Nouze kvůli palivu"],script:"P 10 0A 03 02 06 11 07 12"}],customDialogue={title:["Cust\
+om dialogue","Vlastní dialog"],script:""},greetingDialogue={title:["This is Kennedy Approach","This is Kennedy Approach"],
+script:"T 10 KENNEDY APPROACH"},presetGroups=[{title:["Dialogues","Dialogy"],entries:dialogues.map(({key:e,title:t,transmissions:s})=>({
+key:e,title:t,script:s.map(([o])=>o).join(`
+`)}))},{title:["Short examples","Krátké ukázky"],entries:shortExamples},{title:["Editor","Editor"],entries:[customDialogue]},
+{title:["Fan-made greeting","Fanouškovský pozdrav"],entries:[greetingDialogue]}],presets=presetGroups.flatMap(e=>e.entries),
+customPresetIndex=presets.indexOf(customDialogue),stepDescentIndex=presets.findIndex(e=>e.key==="american-702-step-desce\
+nt");
+// icons.js
+const icons={play:'<path d="M6 4v16l13-8z" fill="currentColor" stroke="none"/>',plus:'<path d="M12 4v16M4 12h16"/>',stop:'\
+<rect x="5" y="5" width="14" height="14" rx="1" fill="currentColor" stroke="none"/>',open:'<path d="M2 18V5h8l2 3h9v3M2 \
+19l4-7h16l-4 7Z"/>'};function icon(o){return'<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="no\
+ne" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+icons[o]+"</svg>"}
+// ui.js
+const byId=e=>document.getElementById(e),queryAll=e=>Array.from(document.querySelectorAll(e)),audioSampleRate=22050,hex=e=>e.
+toString(16).toUpperCase().padStart(2,"0"),pilotNoiseLevel=()=>+byId("noise").value/100,scriptBox=byId("script");let voiceBanks=null;
+function readPreference(e,t){try{return localStorage.getItem("ka."+e)||t}catch{return t}}function savePreference(e,t){try{
+localStorage.setItem("ka."+e,t)}catch{}}let subtitlesChosenManually=!1,useCzech=readPreference("lang","en")==="cs",theme=readPreference(
+"theme",matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");["light","dark","kennedy"].includes(theme)||(theme=
+"dark");const translate=(e,t)=>useCzech?t:e,voiceLabel=e=>({[VoiceRole.NORMAL]:translate("Normal","Normální"),[VoiceRole.
+TOWER]:translate("Tower","Věž"),[VoiceRole.PILOT]:translate("Pilot","Pilot")})[e];function createElement(e,t="",n=""){
+const o=document.createElement(e);return e==="button"&&(o.type="button"),o.className=t,o.textContent=n,o}function setAccessibleLabel(e,t){
+e.title=t,e.setAttribute("aria-label",t)}function onFileSelection(e,t){const n=byId(e);n.onchange=async()=>{const o=n.files[0];
+if(o)try{await t(o)}finally{n.files[0]===o&&(n.value="")}}}function setButtonContent(e,t,n){e.innerHTML=icon(t),e.append(
+document.createTextNode(n))}function iconButton(e,t,n,o=!1){const c=createElement("button");return c.innerHTML=icon(e),setAccessibleLabel(
+c,t),c.onclick=n,c.disabled=o,c}function setOptions(e,t){const n=byId(e),o=n.value;n.replaceChildren(...t.map(([c,l])=>new Option(
+l,c))),t.some(([c])=>String(c)===o)&&(n.value=o)}
+// audio.js
+const pokeySequence=(()=>{let a=131071;const l=new Int8Array(131071);for(let s=0;s<l.length;s++){l[s]=a&1?1:-1;const t=(a>>>
+8^a>>>13)&1;a=(a&1)<<16|a>>>1&65407|t<<7}return l})();function noiseGenerator(a,l){const s=28*((a?20:50)+1),t=1773447/(audioSampleRate*
+4);let c=0,i=0,e=0;const n=Math.exp(-2*Math.PI*70/audioSampleRate);return()=>{let o=0;for(let f=0;f<4;f++){const d=Math.
+floor(c/s);o+=pokeySequence[(l+d*s)%131071],c+=t}const r=o/4;return e=n*(e+r-i),i=r,e}}function mixNoise(a,l,s,t,c,i){if(!t||
+s<=l)return;const e=noiseGenerator(c,i),n=3300*(c?2.5:1)*t;for(let o=l;o<s;o++){const r=Math.min(1,(o-l)/48,(s-1-o)/48),
+f=a[o]+e()*n*r,d=Math.abs(f);a[o]=Math.round(d<=29500?f:Math.sign(f)*(29500+3200*Math.tanh((d-29500)/3200)))}}function scheduleDialogue(a,l=!1){
+const s=[];let t=0,c=!1;function i(e,n,o,r,f){s.push({role:e,id:n,start:t,end:t+o,kind:r,itemIndex:f}),t+=o}return a.forEach(
+({role:e,id:n,gap:o},r)=>{if(o){i(null,-1,o,"gap",r),a[r].soft||(c=!1);return}const f=a[r-1];wordGapMs&&isSpokenWord(n)&&
+f&&!f.gap&&isSpokenWord(f.id)&&i(e,-1,Math.round(audioSampleRate*wordGapMs/1e3),"space",-1),i(e,n,wordAudio(e,n).length,
+"word",r),c||=isSpokenWord(n);const d=a[r+1];(!d||d.gap||d.fresh||d.role!==e)&&(!d?.soft&&l&&c&&e!==VoiceRole.NORMAL&&(d||
+e===VoiceRole.PILOT)&&i(e,-1,voiceBanks[VoiceRole.NORMAL][44].length,"end",-1),c=!1)}),{spans:s,total:t}}function renderAudio(a,l=!1,s=pilotNoiseLevel()){
+const{spans:t,total:c}=scheduleDialogue(a,l);if(c>audioSampleRate*900)throw Error(translate("Shorten the dialogue to 15 \
+minutes.","Zkrať dialog na 15 minut."));const i=new Int16Array(c);for(const e of t)e.kind==="word"&&i.set(wordAudio(e.role,
+e.id),e.start);for(let e=0;e<t.length;){const n=t[e];if(n.kind==="gap"||n.kind==="space"){e++;continue}if(n.kind==="end"){
+mixNoise(i,n.start,n.end,.52,!0,41721),e++;continue}let o=e+1;for(;o<t.length&&(t[o].kind==="space"||t[o].kind==="word"&&
+!a[t[o].itemIndex].fresh)&&t[o].role===n.role;)o++;n.role===VoiceRole.PILOT&&t.slice(e,o).some(r=>isSpokenWord(r.id))&&mixNoise(
+i,n.start,t[o-1].end,s,!1,1234+1901*n.id),e=o}return{data:i,spans:t}}
+// display.js
+let greetingAudio=null,greetingBank=null;function setGreetingAudio({parts:l}){const[e,t,a]=l,n=new Int16Array(e.length+t.
+length+a.length);n.set(e),n.set(t,e.length),n.set(a,e.length+t.length);const r=[0,Math.round(audioSampleRate*.307),e.length,
+e.length+t.length,n.length],p=[16,16,firstGreetingId,firstGreetingId+1].map((y,g)=>({id:y,role:VoiceRole.TOWER,start:r[g],
+end:r[g+1]}));greetingAudio={data:n,spans:p},updateGreetingButton(),updateGreetingPosition(-1),drawWaveforms()}function updateGreetingButton(){
+const l=playback?.key==="ident",e=byId("identPlay");e.disabled=!greetingAudio,e.classList.toggle("playing",l),setButtonContent(
+e,l?"stop":"play",l?"STOP":translate("PLAY","PŘEHRÁT")),setAccessibleLabel(e,(l?"Stop":translate("Play","Přehrát"))+
+" · This is Kennedy Approach")}function updateGreetingPosition(l){const e=greetingAudio?.data.length||1;byId("identHead").
+style.setProperty("--position",Math.max(0,Math.min(100,100*l/e))+"%");const t=l<0?-1:greetingAudio?.spans.findIndex(a=>l>=
+a.start&&l<a.end);sectorMessage(t),queryAll("#ident h1 span").forEach((a,n)=>a.classList.toggle("saying",n===t))}function initDisplay(){
+pixelTitles(),initPalette(),byId("identPlay").onclick=()=>togglePlayback("ident",()=>greetingAudio),byId("identWave").onclick=
+n=>seekWaveform(n,greetingAudio,"ident");const l=URL.createObjectURL(new Blob([byId("engine").textContent],{type:"text/j\
+avascript"}));let e;function t(){e?.terminate(),URL.revokeObjectURL(l)}function a(){t(),!greetingAudio&&!loadingGame&&!statusCode&&
+showStatus("browser")}try{e=new Worker(l),e.onerror=a,e.onmessage=({data:n})=>{if(!n.title){a();return}t(),greetingAudio||
+setGreetingAudio(n.title)},e.postMessage({titleOnly:!0})}catch{a()}}const glyphs={A:"ehhhvhh",B:"uhhuhhu",C:"fgggggf",D:"\
+uhhhhhu",E:"vgguggv",F:"vgguggg",G:"fggnhhf",H:"hhhvhhh",I:"e44444e",J:"72222ic",K:"hikokih",L:"ggggggv",M:"hrllhhh",N:"\
+hptljjh",O:"ehhhhhe",P:"uhhuggg",Q:"ehhhlid",R:"uhhukih",S:"fgge11u",T:"v444444",U:"hhhhhhe",V:"hhhhha4",W:"hhhllla",X:"\
+hha4ahh",Y:"hha4444",Z:"v1248gv",0:"ehjlphe",1:"4c4444e",2:"eh1248v",3:"u11e11u",4:"26aiv22",5:"vggu11u",6:"egguhhe",7:"\
+v124888",8:"ehhehhe",9:"ehhf11e",":":"0400040",".":"0000066","-":"000v000","/":"112448g"," ":"0000000"};function pixels(l,e,t,a,n,r=1,p=1,y=!1){
+l.fillStyle=n;for(const g of e.toUpperCase()){const i=glyphs[g]||glyphs[" "];for(let d=0;d<7;d++)for(let u=0;u<5;u++)parseInt(
+i[d],32)&16>>u&&l.fillRect(t+u*r,a+d*p,r+(y?1:0),p);t+=(y?7:6)*r}}function pixelTitles(){for(const l of queryAll(".brand\
+ strong,#ident h1 span")){const e=l.textContent,t=createElement("canvas","bitmap");t.width=e.length*14,t.height=14,t.setAttribute(
+"aria-hidden","true"),pixels(t.getContext("2d"),e,0,0,"#000",2,2,!0),l.append(t)}}const colorIds=[0,15,38,43,104,132,136],
+standardColors=["#000000","#ffffff","#b65127","#ffa075","#925fff","#0b50b0","#488dee"];let palette=standardColors;function applyPalette(l){
+palette=l;const e=byId("sectorName").getContext("2d");e.clearRect(0,0,160,14),pixels(e,"NEW YORK",56,3,l[1]),e.fillStyle=
+l[3],e.fillRect(3,6,44,1),e.fillRect(113,6,44,1),colorIds.forEach((a,n)=>document.documentElement.style.setProperty("--a"+
+a,l[n]));const t=byId("swatches");t.replaceChildren(),l.forEach((a,n)=>{const r=createElement("code","","$"+hex(colorIds[n])+
+" ("+colorIds[n]+") "+a.toUpperCase());r.style.setProperty("--swatch-color",a),t.append(r)}),drawSector(),sectorMessage(
+-1,!0),drawWaveforms()}function drawSector(){const l=byId("sector"),e=l.getContext("2d",{willReadFrequently:!0}),[t,a,n,
+r,p,y,g]=palette;function i(o,s,h,f,c){e.fillStyle=c,e.fillRect(o,s,h,f)}i(0,0,320,220,g),i(0,0,320,43,p),i(8,7,61,12,y),
+pixels(e,"01:50:18",14,9,r);for(const[o,s]of["ID","ORIG","DEST","ALT"].entries())pixels(e,s+":",100-6*s.length,5+9*o,r),
+pixels(e,["A B C D E","D N B L P","J J P J B","3 4 5 2 4"][o],110,5+9*o,t);i(0,43,320,11,t),pixels(e,"N241  HOLD LEFT AT\
+ VOR AT 3000 FEET",7,45,a);const d=(o,s)=>{for(let h=54;h<220;h++){const f=[];for(let c=0;c<o.length;c++){const[b,I]=o[c],
+[v,P]=o[(c+1)%o.length];I>h!=P>h&&f.push(Math.round(b+(v-b)*(h-I)/(P-I)))}f.sort((c,b)=>c-b);for(let c=0;c<f.length;c+=2)
+i(f[c],h,f[c+1]-f[c],1,s)}};function u(o){d(o.map(([s,h])=>[s-2,h-1]),n),d(o,t)}u([[0,184],[33,156],[49,160],[67,144],[77,
+144],[92,125],[96,112],[109,105],[106,96],[126,81],[130,67],[152,54],[162,54],[139,71],[134,87],[121,102],[126,107],[153,
+91],[170,88],[181,80],[196,82],[212,75],[227,77],[250,69],[268,70],[288,62],[275,76],[227,88],[188,98],[159,109],[136,116],
+[127,130],[108,131],[103,145],[84,155],[70,170],[46,176],[19,202],[0,210]]),u([[0,213],[28,191],[39,194],[50,184],[61,188],
+[75,179],[90,183],[107,177],[129,185],[150,183],[163,189],[178,182],[203,188],[218,179],[236,183],[264,172],[287,176],[320,
+159],[320,221],[0,221]]);for(let o=59;o<220;o+=9)for(let s=8;s<320;s+=16)i(s,o,2,1,e.getImageData(s,o,1,1).data[0]===parseInt(
+t.slice(1,3),16)?g:t);for(const[o,s,h]of[["MON",57,60],["BST",282,59],["PIT",4,107],["LGA",153,100],["JFK",179,156],["PH\
+L",47,189],["WSH",6,209],["VOR",117,170],["BOS",293,120]]){const f=h>180?a:t;pixels(e,o,s,h,f)}i(162,146,39,2,t),i(121,162,
+9,6,a),i(122,163,7,4,g);for(let o=0;o<18;o++)i(143+o,100-Math.floor(o/2),2,1,t);function m(o,s,h,f,c,b){e.save(),e.translate(
+o,s),e.rotate(c*Math.PI/4),e.fillStyle=b,e.fillRect(-1,-6,2,12),e.fillRect(-6,-1,12,2),e.fillRect(-3,4,6,1),e.fillRect(-3,
+-2,6,1),e.restore(),pixels(e,h+f,o+8,s-3,a)}m(72,92,"A",3,3,r),m(222,130,"B",4,6,t),m(163,75,"C",5,5,n),m(87,174,"D",2,1,
+a),m(269,153,"E",4,6,r)}let shownWord=-2,customPalette=!1,paletteError=!1;function sectorMessage(l,e=!1){if(!e&&shownWord===
+l)return;shownWord=l;const t=byId("sectorCall").getContext("2d");t.clearRect(0,0,160,14);let a=8;["THIS","IS","KENNEDY",
+"APPROACH"].forEach((n,r)=>{pixels(t,n,a,3,l===r?palette[3]:palette[1]),a+=6*(n.length+1)})}function paletteLabel(){byId(
+"paletteStatus").textContent=paletteError?translate("Unrecognised palette. The current colours are unchanged.","Neznámý \
+formát palety. Barvy zůstaly beze změny."):customPalette?translate("Emulator palette","Paleta emulátoru"):translate(
+"Default · DefaultPAL.pal","Výchozí · DefaultPAL.pal")}function readPalette(l){let e=[];if(l.length===768||l.length===
+772)for(let t=0;t<768;t+=3)e.push("#"+hex(l[t])+hex(l[t+1])+hex(l[t+2]));else{const t=new TextDecoder().decode(l),a=t.split(
+/\r?\n/).map(n=>n.trim().match(/^(\d{1,3})[\s,;]+(\d{1,3})[\s,;]+(\d{1,3})(?:\s+.*)?$/)).filter(Boolean);a.length===256&&
+a.every(n=>n.slice(1).every(r=>+r<256))?e=a.map(n=>"#"+n.slice(1).map(r=>hex(+r)).join("")):e=Array.from(t.matchAll(/(?:^|[^a-z0-9])(?:0x|#)?([a-f0-9]{6})(?![a-z0-9])/gi),
+n=>"#"+n[1])}if(e.length!==256)throw Error("palette");return colorIds.map(t=>e[t])}function initPalette(){let l;try{l=JSON.
+parse(readPreference("palette","null"))}catch{l=null}customPalette=Array.isArray(l)&&l.length===7&&l.every(e=>typeof e==
+"string"&&/^#[\da-f]{6}$/i.test(e)),applyPalette(customPalette?l:standardColors),paletteLabel(),byId("paletteJump").onclick=
+()=>{byId("paletteBox").open=!0,byId("paletteBox").scrollIntoView({block:"center"}),byId("paletteOpen").focus({preventScroll:!0})},
+byId("paletteOpen").onclick=()=>byId("paletteFile").click(),byId("paletteReset").onclick=()=>{customPalette=paletteError=
+!1,savePreference("palette","null"),applyPalette(standardColors),paletteLabel()},onFileSelection("paletteFile",async e=>{
+try{if(e.size>65536)throw Error("palette");const t=readPalette(new Uint8Array(await e.arrayBuffer()));applyPalette(t),savePreference(
+"palette",JSON.stringify(t)),customPalette=!0,paletteError=!1}catch{paletteError=!0}paletteLabel()})}
+// dialogue.js
+let dialogueItems=[],dialogueAudio=null,dialogueEdited=!1;const aliases=new Map(greetingWords.map((t,e)=>[greetingToken(
+e),[firstGreetingId+e]]));for(const[t,[e]]of vocabulary.slice(0,nativeSpokenCount).entries())aliases.set(e.toUpperCase().
+replaceAll(" ","_"),[t]);const maxPhrase=Math.max(...Array.from(aliases.keys(),t=>t.split("_").length)),dialogueTokenPattern=/\[[^\]\n]*\]?|[^\s,+[]+/g;
+function speakerRole(t){const e=(t.endsWith(":")?t.slice(0,-1):t).toLowerCase();return e==="v"?VoiceRole.TOWER:voiceRoles.
+includes(e)?e:null}function canonicalTowerMarkers(t){return t.replace(dialogueTokenPattern,e=>speakerRole(e)===VoiceRole.
+TOWER?VoiceRole.TOWER.toUpperCase()+e.slice(1):e)}function parseDialogue(t){let e=VoiceRole.NORMAL,o=!0;const s=[];for(const[
+n,u]of t.split(`
+`).entries()){const c=r=>{throw Error(translate("Line ","Řádek ")+(n+1)+" · "+r)},d=u.match(dialogueTokenPattern)||[];
+for(let r=0;r<d.length;r++){const i=d[r],l=speakerRole(i);if(l){e=l,o=!0;continue}let p,g=0;for(let a=Math.min(maxPhrase,
+d.length-r);a>0;a--){const f=d.slice(r,r+a).join("_").toUpperCase().replaceAll("-","_").replace(/[’]/g,"'").replace(/[.!?]$/,
+"");if(aliases.has(f)){p=aliases.get(f),g=a;break}}if(!p&&/^\d{3}[.!?]?$/.test(i)&&(p=i.slice(0,3).split("").map(Number),
+g=1),p){for(const a of p)s.push({role:e,id:a,fresh:o}),o=!1;r+=g-1}else if(i.startsWith("[")){const a=i.startsWith("[+"),
+f=/^\[\+?\s*(\d*(?:[.,]\d+)?)\s*s?\s*\]$/i.exec(i),h=f?Number(f[1].replace(",",".")):0;h>=.01&&h<=600||c(translate("Use \
+a pause of 0.01 to 600 seconds, e.g. [1.5s].","Pauza může mít 0,01 až 600 sekund, třeba [1,5s].")),s.push({gap:Math.
+round(audioSampleRate*h),soft:a}),a||(o=!0)}else{const a=/^(?:0x|\$)?[0-9a-f]{1,2}$/i.test(i)?parseInt(i.replace("$",""),
+16):-1;(a<0||a>=firstGreetingId)&&c("“"+i.slice(0,40)+"” · "+translate("Use a dictionary word, 00–2C, T, P, N or [2\
+s].","Použij slovo ze slovníku, 00–2C, T, P, N nebo [2s].")),s.push({role:e,id:a,fresh:o}),o=!1}s.length>2500&&c(translate(
+"Limit of 2,500 entries.","Limit je 2 500 položek."))}}return s}const keyOf=(t,e)=>t+e.filter(isSpokenWord).join(","),translations=new Map(
+[[keyOf(VoiceRole.TOWER,[16,firstGreetingId,firstGreetingId+1]),"Tady Kennedy Approach."]]);for(const{transmissions:t}of dialogues)
+for(const[e,o]of t){const s=parseDialogue(e).filter(n=>!n.gap);translations.set(keyOf(s[0].role,s.map(n=>n.id)),o)}function renderTranscript(){
+const t=byId("transcript");t.replaceChildren();let e,o=[];if(dialogueItems.forEach(({role:s,id:n,gap:u,fresh:c,soft:d},r)=>{
+if(u){const l=createElement("small","token","Ⅱ  "+(u/audioSampleRate).toLocaleString(translate("en","cs"))+" s");l.id=
+"t"+r,d&&e?e.div.append(l," "):(t.append(l),e=null);return}if(!e||c){const l=createElement("div","line");l.append(createElement(
+"strong",s,voiceLabel(s))),t.append(l),o.push(e={div:l,role:s,ids:[]})}e.ids.push(n);const i=createElement("button","tok\
+en",isSpokenWord(n)?wordEntry(n)[0]:"Ⅱ "+hex(n));i.id="t"+r,i.title=n>=firstGreetingId?translate("Fan-made word","Nově\
+ vytvořené slovo"):hex(n)+(useCzech?" · "+vocabulary[n][1]:""),i.disabled=!dialogueAudio,i.onclick=()=>play(dialogueAudio,
+"dialog",dialogueAudio.spans.find(l=>l.itemIndex===r).start),e.div.append(i," ")}),byId("subs").checked)for(const{div:s,
+role:n,ids:u}of o){const c=translations.get(keyOf(n,u))||u.filter(isSpokenWord).map(d=>wordEntry(d)[1]).join(" · ");c&&
+s.append(createElement("small","",c))}dialogueItems.length||(t.textContent=translate("Choose an example or add words fro\
+m the dictionary.","Vyber ukázku nebo přidej slova ze slovníku."))}function refreshDialogue(){stopPlayback(),dialogueAudio=
+null,dialogueItems=[],byId("invalid").textContent="";try{dialogueItems=parseDialogue(scriptBox.value),dialogueItems.length&&
+!voiceBanks?byId("invalid").textContent=translate("Choose your game file first.","Nejdřív vyber soubor hry."):dialogueItems.
+length&&(dialogueAudio=renderAudio(dialogueItems,byId("tail").checked))}catch(t){byId("invalid").textContent=t.message}byId(
+"play").disabled=!dialogueAudio,byId("write").disabled=!dialogueItems.length,renderTranscript(),drawWaveforms(),updateDialoguePosition(
+0),updatePlaybackButtons()}const editToggle=byId("editToggle");function expandScript(){editToggle.setAttribute("aria-exp\
+anded","true")}editToggle.onclick=()=>editToggle.setAttribute("aria-expanded",String(editToggle.getAttribute("aria-expan\
+ded")!=="true"));function selectPreset(t){t===customPresetIndex&&expandScript();const{script:e}=presets[t];scriptBox.value=
+e,scriptBox.setSelectionRange(e.length,e.length),dialogueEdited=!1,byId("preset").value=t,refreshDialogue()}const canReplaceDialogue=()=>!dialogueEdited||
+!scriptBox.value||confirm(translate("Replace your edited dialogue? Save a TXT first if you want to keep it.","Nahradit u\
+pravený dialog? Pokud ho chceš zachovat, nejprve ulož TXT."));byId("preset").onchange=()=>{canReplaceDialogue()?selectPreset(
++byId("preset").value):byId("preset").value=customPresetIndex},byId("clear").onclick=()=>{canReplaceDialogue()&&(selectPreset(
+customPresetIndex),scriptBox.focus())},scriptBox.oninput=()=>{dialogueEdited=!0,byId("preset").value=customPresetIndex,refreshDialogue()};
+function insertScriptToken(t){expandScript();const e=scriptBox.selectionStart,o=scriptBox.selectionEnd,s=scriptBox.value,
+n=e&&!/\s$/.test(s.slice(0,e))?t.length===1?`
+`:" ":"";scriptBox.setRangeText(n+t+" ",e,o,"end"),scriptBox.oninput(),scriptBox.focus({preventScroll:!0})}byId("subs").
+onchange=()=>{subtitlesChosenManually=!0,renderTranscript()},byId("addPause").onclick=()=>{byId("seconds").reportValidity()&&
+insertScriptToken("["+byId("seconds").valueAsNumber+"s]")};for(const t of queryAll("[data-insert]"))t.onclick=()=>insertScriptToken(
+t.dataset.insert);byId("write").onclick=()=>{const t=new Blob([canonicalTowerMarkers(scriptBox.value)+`
+`],{type:"text/plain;charset=utf-8"}),e=createElement("a"),o=URL.createObjectURL(t);e.href=o,e.download="Kennedy-dialog.\
+txt",document.body.append(e),e.click(),e.remove(),setTimeout(()=>URL.revokeObjectURL(o),6e4),dialogueEdited=!1},byId("re\
+ad").onclick=()=>byId("txt").click(),onFileSelection("txt",importDialogueFile);async function importDialogueFile(t){if(!voiceBanks){
+showStatus("game");return}const e=++fileSelectionRevision;finishGameLoad();let o;try{if(t.size>128e3)throw new RangeError(
+"Dialogue file too large");if(o=new TextDecoder("utf-8",{fatal:!0}).decode(await t.arrayBuffer()).trim(),!o||o.length>scriptBox.
+maxLength)throw new RangeError("Invalid dialogue length")}catch{e===fileSelectionRevision&&showStatus("text");return}e!==
+fileSelectionRevision||!canReplaceDialogue()||(showStatus(""),scriptBox.value=canonicalTowerMarkers(o),byId("preset").value=
+customPresetIndex,dialogueEdited=!1,expandScript(),refreshDialogue())}byId("noise").oninput=()=>{byId("percent").value=byId(
+"noise").value+"%",refreshDialogue()},byId("tail").onchange=refreshDialogue;
+// dictionary.js
+function renderWord(t,n){return renderAudio([{role:t,id:n}])}const normalizeSearchText=t=>t.normalize("NFD").replace(/\p{M}/gu,
+"").toLowerCase();function renderDictionary(){const t=byId("list"),n=byId("voice").value||VoiceRole.TOWER,a=normalizeSearchText(
+byId("search").value.trim()),s=byId("group").value;t.replaceChildren();let o=0;const h=translate("Fan-made word","Nové s\
+lovo");dictionaryEntries.forEach(([i,d,y],e)=>{const r=e>=firstGreetingId,l=r?greetingToken(e-firstGreetingId):hex(e);if(s!==
+""&&+s!==y||a&&!normalizeSearchText(i+" "+d+" "+l).includes(a)&&(r||!["0x"+hex(e).toLowerCase(),"$"+hex(e).toLowerCase()].
+includes(a)))return;const c=createElement("div","word"),u=createElement("div","grow",i);c.id="dictWord"+e;const g=isWordAvailable(
+e),b=g?Math.round(wordAudio(n,e).length*1e3/audioSampleRate)+" ms":"";u.append(createElement("small","",[useCzech?d:"",r?
+h:"",b].filter(Boolean).join(" · ")));const p=iconButton("play",i,()=>togglePlayback("d"+e,()=>renderWord(n,e)),!g);p.dataset.
+word=e,c.append(createElement("b","",r?"★":hex(e)),u,p,iconButton("plus",translate("Insert ","Vložit ")+l,()=>insertScriptToken(
+l))),t.append(c),o++}),byId("count").textContent=o===dictionaryEntries.length?vocabulary.length+" + "+greetingWords.length+
+" ★":o+" / "+dictionaryEntries.length,o||(t.textContent=translate("No matching entries.","Nic neodpovídá filtru.")),
+updatePlaybackButtons()}byId("search").oninput=renderDictionary,byId("group").onchange=renderDictionary,byId("voice").onchange=
+()=>{stopPlayback(),renderDictionary()};
+// playback.js
+let audioContext=null,playback=null,animationFrame=0,activeToken=null;function updatePlaybackButtons(){updateGreetingButton();
+const e=playback?.key,t=translate("Stop","Stop"),n=translate("Play","Přehrát");for(const[o,a,i]of[["play","dialog",n],
+["compare","compare",translate("Roger · tower → pilot","Roger · věž → pilot")]]){const l=a===e;setButtonContent(
+byId(o),l?"stop":"play",l?t:i),byId(o).classList.toggle("playing",l)}quizButtons();for(const o of queryAll("[data-word]")){
+const a=+o.dataset.word,i=e==="d"+a;o.classList.toggle("playing",i),o.innerHTML=icon(i?"stop":"play"),setAccessibleLabel(
+o,(i?t:n)+" · "+wordEntry(a)[0])}}function scrollToWord(e,t){const n=e.getBoundingClientRect(),o=t.getBoundingClientRect();
+(o.bottom>n.bottom||o.top<n.top)&&(e.scrollTop+=o.top-n.top-(e.clientHeight-o.height)/2)}let highlightedRow=null;function markWord(e){
+const t=e>=0?byId("dictWord"+e):null;t!==highlightedRow&&(highlightedRow?.removeAttribute("aria-current"),highlightedRow=
+t,t&&(t.setAttribute("aria-current","true"),scrollToWord(byId("list"),t)))}function stopPlayback(){const e=playback;if(playback=
+null,cancelAnimationFrame(animationFrame),e?.src){e.src.onended=null;try{e.src.stop()}catch(t){if(t.name!=="InvalidState\
+Error")throw t}e.src.disconnect()}activeToken&&activeToken.classList.remove("active"),activeToken=null,markWord(-1),updateGreetingPosition(
+-1),updateDialoguePosition(0),e&&updatePlaybackButtons()}function togglePlayback(e,t){playback?.key===e?stopPlayback():play(
+t(),e)}byId("play").onclick=()=>togglePlayback("dialog",()=>dialogueAudio),byId("compare").onclick=()=>togglePlayback("c\
+ompare",()=>renderAudio([{role:VoiceRole.TOWER,id:19},{role:VoiceRole.TOWER,id:43},{role:VoiceRole.PILOT,id:19}],byId("t\
+ail").checked)),window.addEventListener("keydown",e=>{e.key==="Escape"&&stopPlayback()}),window.addEventListener("pagehi\
+de",stopPlayback);async function play(e,t,n=0){if(stopPlayback(),!e?.data.length)return;const o=playback={key:t,offset:n,
+spans:e.spans,spanIndex:0,speed:t==="ident"?1:parseFloat(byId("speed").value)};updatePlaybackButtons();try{if(audioContext??=
+new AudioContext,await audioContext.resume(),playback!==o)return;const a=audioContext.createBuffer(1,e.data.length,audioSampleRate),
+i=a.getChannelData(0);for(let l=0;l<i.length;l++)i[l]=e.data[l]/32768;o.src=audioContext.createBufferSource(),o.src.buffer=
+a,o.src.playbackRate.value=o.speed,o.src.connect(audioContext.destination),o.src.onended=()=>{playback===o&&stopPlayback()},
+o.start=audioContext.currentTime,o.src.start(0,n/audioSampleRate),t!=="quiz"&&advancePlayhead()}catch{playback===o&&(stopPlayback(),
+showStatus("audio"),byId("status").scrollIntoView({block:"center"}))}}function currentSample(e){return e.offset+(audioContext.
+currentTime-e.start)*audioSampleRate*e.speed}byId("speed").onchange=()=>{const e=playback;!e?.src||e.key==="ident"||(e.offset=
+currentSample(e),e.start=audioContext.currentTime,e.src.playbackRate.value=e.speed=parseFloat(byId("speed").value))};function advancePlayhead(){
+const e=playback;if(!e)return;const t=currentSample(e);for(;e.spanIndex<e.spans.length&&t>=e.spans[e.spanIndex].end;)e.spanIndex++;
+const n=e.spans[e.spanIndex];if(markWord(voiceBanks&&e.key!=="quiz"?n?.id??-1:-1),e.key==="ident"&&updateGreetingPosition(
+t),e.key==="dialog"){updateDialoguePosition(t);const o=n?byId("t"+n.itemIndex):null;activeToken!==o&&(activeToken?.classList.
+remove("active"),activeToken=o,o?.classList.add("active"),o&&scrollToWord(byId("transcript"),o))}animationFrame=requestAnimationFrame(
+advancePlayhead)}function updateDialoguePosition(e){const t=dialogueAudio?.data.length||0;byId("cursor").style.setProperty(
+"--position",(t?Math.min(100,100*e/t):0)+"%"),byId("clock").textContent=(e/audioSampleRate).toFixed(1)+" / "+(t/audioSampleRate).
+toFixed(1)+" s"}function drawWaveforms(){paintWave(byId("identWave"),greetingAudio),paintWave(byId("wave"),dialogueAudio)}
+function paintWave(e,t){const n=e.width=Math.max(1,Math.round(e.clientWidth*devicePixelRatio)),o=e.height=140,a=e.getContext(
+"2d"),i=getComputedStyle(document.documentElement);if(e.classList.toggle("seekable",!!t),a.fillStyle=i.getPropertyValue(
+"--edge"),a.fillRect(0,o/2,n,1),!t)return;const{data:l,spans:c}=t,p=l.length/n;let s=0;const f={[VoiceRole.TOWER]:i.getPropertyValue(
+"--green"),[VoiceRole.PILOT]:i.getPropertyValue("--amber"),[VoiceRole.NORMAL]:i.getPropertyValue("--dim")};for(let r=0;r<
+n;r++){const g=Math.floor(r*p),h=Math.min(l.length,Math.ceil((r+1)*p));let d=0;for(let u=g;u<h;u++)d=Math.max(d,Math.abs(
+l[u]));for(;s+1<c.length&&c[s].end<=g;)s++;const y=d*o/65536;a.fillStyle=f[c[s].role]||f[VoiceRole.NORMAL],a.fillRect(r,
+o/2-y,1,2*y)}}function seekWaveform(e,t,n){if(!t)return;const o=e.offsetX/e.currentTarget.clientWidth,a=Math.min(t.data.
+length-1,Math.max(0,Math.floor(o*t.data.length)));play(t,n,a)}byId("wave").onclick=e=>seekWaveform(e,dialogueAudio,"dial\
+og"),window.addEventListener("resize",drawWaveforms);
+// quiz.js
+let question=null,correct=0,attempts=0;const random=t=>Math.floor(Math.random()*t);function quizButtons(){const t=playback?.
+key==="quiz";setButtonContent(byId("again"),t?"stop":"play",t?"Stop":translate("Replay","Znovu přehrát")),byId("again").
+classList.toggle("playing",t),byId("again").disabled=!question}function renderQuiz(){if(quizButtons(),byId("score").textContent=
+translate("Correct ","Správně ")+correct+" / "+attempts,byId("next").textContent=question?translate("Next word","Další\
+ slovo"):translate("Start quiz","Spustit kvíz"),byId("answers").replaceChildren(),byId("feedback").textContent="",!question)
+return;const{role:t,id:n,options:a,answer:l}=question;for(const o of a){const e=createElement("button","",vocabulary[o][0]);
+l!=null&&(e.disabled=!0,o===n&&(e.textContent="✓ "+e.textContent),o===l&&o!==n&&(e.textContent="× "+e.textContent)),e.
+onclick=()=>{question.answer==null&&(question.answer=o,attempts++,o===n&&correct++,renderQuiz())},byId("answers").append(
+e)}l!=null&&(byId("feedback").textContent=(l===n?translate("Correct! ","Správně! "):translate("The answer was ","Správ\
+ná odpověď je "))+vocabulary[n][0]+" · "+hex(n)+" · "+voiceLabel(t)+(useCzech?" · "+vocabulary[n][1]:""))}byId("ne\
+xt").onclick=()=>{const t=byId("quizVoice").value,n=t==="?"?voiceRoles[random(voiceRoles.length)]:t;let a;do a=random(nativeSpokenCount);while(a===
+question?.id);const l=Array.from({length:nativeSpokenCount},(e,r)=>r).filter(e=>e!==a),o=[];for(let e=0;e<3;e++)o.push(l.
+splice(random(l.length),1)[0]);o.splice(random(4),0,a),question={id:a,role:n,options:o,answer:null},renderQuiz(),play(renderWord(
+n,a),"quiz")},byId("again").onclick=()=>togglePlayback("quiz",()=>renderWord(question.role,question.id)),byId("quizVoice").
+onchange=()=>{stopPlayback(),question=null,renderQuiz()},byId("reset").onclick=()=>{stopPlayback(),question=null,correct=
+attempts=0,renderQuiz()},byId("quiz").ontoggle=()=>{!byId("quiz").open&&playback?.key==="quiz"&&stopPlayback()};
+// app.js
+let source=null,gameWorker=null,workerUrl=null,statusCode="",loadingGame=!1,fileSelectionRevision=0;byId("open").insertAdjacentHTML(
+"afterbegin",icon("open"));function localize(){subtitlesChosenManually||(byId("subs").checked=useCzech),setAccessibleLabel(
+byId("seconds"),translate("Pause length in seconds","Délka pauzy v sekundách")),document.documentElement.lang=translate(
+"en","cs"),document.documentElement.dataset.theme=theme,document.title="Kennedy Approach · "+translate("Radio room","Rá\
+diová dílna");for(const e of queryAll("[data-cs]"))e.dataset.en??=e.textContent,e.textContent=translate(e.dataset.en,e.
+dataset.cs);byId("en").setAttribute("aria-pressed",!useCzech),byId("cs").setAttribute("aria-pressed",useCzech),setOptions(
+"theme",[["light",translate("☀ Light","☀ Světlý")],["dark",translate("☾ Dark","☾ Tmavý")],["kennedy","Kennedy\
+ Approach"]]),byId("theme").value=theme,setAccessibleLabel(byId("theme"),translate("Theme","Vzhled")),paletteLabel();const t=[
+VoiceRole.TOWER,VoiceRole.PILOT,VoiceRole.NORMAL].map(e=>[e,voiceLabel(e)]);setOptions("quizVoice",[["?",translate("Rand\
+om","Náhodný")],...t]),setOptions("voice",t),setOptions("group",[["",translate("All groups","Všechny skupiny")],...dictionaryGroups.
+map((e,n)=>[n,translate(...e)]),[7,translate("Greeting ★","Pozdrav ★")]]);const o=byId("preset").value;byId("preset").
+replaceChildren();for(const{title:e,entries:n}of presetGroups){const r=createElement("optgroup");r.label=translate(...e);
+for(const a of n)r.append(new Option(translate(...a.title),presets.indexOf(a)));byId("preset").append(r)}byId("preset").
+value=o||stepDescentIndex,byId("search").placeholder=translate("Word or HEX","Slovo nebo HEX");for(const[e,n]of[["search",
+byId("search").placeholder],["group",translate("Group","Skupina")],["speed",translate("Playback speed","Rychlost poslech\
+u")],["script",translate("Dialogue in HEX","Dialog v HEX")]])setAccessibleLabel(byId(e),n);for(const e of queryAll("[dat\
+a-insert]")){const n=e.dataset.insert;n.length===1&&(e.textContent=n+" · "+voiceLabel(n.toLowerCase())),setAccessibleLabel(
+e,translate("Insert ","Vložit ")+e.textContent)}showStatus(),showSource(),renderDictionary(),refreshDialogue()}byId("en").
+onclick=byId("cs").onclick=t=>{useCzech=t.currentTarget.id==="cs",savePreference("lang",translate("en","cs")),localize()},
+byId("theme").onchange=()=>{theme=byId("theme").value,savePreference("theme",theme),document.documentElement.dataset.theme=
+theme,drawWaveforms()};function messages(){return{reading:translate("Reading your file…","Čtu soubor…"),working:translate(
+"Reconstructing voices…","Rekonstruuji hlasy…"),format:translate("Unrecognized file. Choose an Atari 8-bit Kennedy A\
+pproach image or ZIP.","Soubor se nepodařilo rozpoznat. Vyber obraz Kennedy Approach pro osmibitové Atari nebo ZIP."),
+layout:translate("This version has an unknown speech layout. Try another image.","Tahle verze má neznámé rozložení řeči.\
+ Zkus jiný obraz."),cpu:translate("The speech routine could not be reconstructed. Try another version.","Řečovou rutinu\
+ se nepodařilo zpracovat. Zkus jinou verzi."),mismatch:translate("Audio verification failed. Try a different copy.","Zv\
+uk nesouhlasí s referencí. Zkus jinou kopii."),archive:translate("Damaged, encrypted or unsupported ZIP. Try extractin\
+g it first.","Poškozený, šifrovaný nebo nepodporovaný ZIP. Zkus ho nejprve rozbalit."),browser:translate("Try openi\
+ng the unpacked image in a recent browser.","Zkus otevřít rozbalený obraz v aktuálním prohlížeči."),secure:translate(
+"Open the HTML locally or use HTTPS or localhost.","Otevři HTML z disku, přes HTTPS nebo localhost."),empty:translate(
+"No ATR, XEX or BIN image found in this ZIP.","V ZIPu není obraz ATR, XEX ani BIN."),large:translate("Archive too large\
+ or too deeply nested. Select one image directly.","Archiv je příliš velký nebo vnořený. Vyber přímo jeden obraz."),
+audio:translate("Playback failed. Check browser audio permissions.","Přehrání selhalo. Zkontroluj povolení zvuku."),
+text:translate("Choose a UTF-8 text dialogue up to 32,000 characters.","Vyber dialog v UTF-8 do 32 000 znaků."),game:translate(
+"Choose your game file first.","Nejdřív vyber soubor hry.")}}function showStatus(t=statusCode){statusCode=t;const o=messages(),
+e=t?Object.hasOwn(o,t)?o[t]:o.format:"";if(byId("status").hidden=loadingGame||!t,!loadingGame){byId("message").textContent=
+e;return}byId("loadingMessage").textContent!==e&&(byId("loadingMessage").textContent=e),byId("progress").hidden=!byId("c\
+hooser").hidden,byId("use").hidden=byId("chooser").hidden}function showSource(){byId("verified").textContent=voiceBanks?
+translate("✓ 3 voices verified · 45 entries each","✓ Ověřeny 3 hlasy po 45 položkách"):"";const t=source?.kind||
+"";byId("kind").textContent=useCzech?t.replace("linear","souvislá data").replace("packed","komprimovaný"):t,byId("tech").
+hidden=!voiceBanks,byId("quiz").hidden=!voiceBanks,renderQuiz(),byId("details").textContent=source?.digest?"SHA-256 · "+
+source.digest+`
+`+translate("Speech table","Slovník")+" $9940   /   "+translate("Voice","Hlas")+" $"+hex(source.entry)+"   /   "+translate(
+"Buffer","Buffer")+" $"+hex(source.page*256).padStart(4,"0"):"",byId("compare").disabled=!voiceBanks}function showStudio(){
+voiceBanks&&(byId("identDock").append(byId("ident")),byId("hero").hidden=!0,byId("studio").hidden=!1,showSource(),renderDictionary(),
+refreshDialogue())}function finishGameLoad(){gameWorker&&gameWorker.terminate(),workerUrl&&URL.revokeObjectURL(workerUrl),
+gameWorker=workerUrl=null,loadingGame=!1,byId("chooser").hidden=!0,byId("loading").open&&byId("loading").close()}async function loadGame(t){
+const o=++fileSelectionRevision;finishGameLoad(),stopPlayback(),byId("progress").removeAttribute("value"),loadingGame=!0,
+showStatus("reading"),byId("loading").showModal();const e=n=>{finishGameLoad(),showStatus(n),window.scrollTo(0,0)};try{if(t.
+size>32*1024*1024)return e("large");const n=await t.arrayBuffer();if(o!==fileSelectionRevision||!loadingGame)return;workerUrl=
+URL.createObjectURL(new Blob([byId("engine").textContent],{type:"text/javascript"}));const r=new Worker(workerUrl);gameWorker=
+r,r.onerror=()=>{gameWorker===r&&e("browser")},r.onmessage=({data:a})=>{if(r!==gameWorker)return;if(a.error)return e(a.error);
+if(a.choices){setOptions("variant",a.choices.map((s,i)=>[i,s])),byId("chooser").hidden=!1,showStatus(""),byId("variant").
+focus();return}if(a.progress){byId("progress").value=a.progress,showStatus("working");return}const{sets:c,info:u}=a.result;
+finishGameLoad(),stopPlayback(),voiceBanks={},source=u,c.forEach(({data:s,lengths:i},b)=>{let l=0;voiceBanks[voiceRoles[b]]=
+i.map(d=>{const p=s.subarray(l,l+d);return l+=d,p})}),greetingBank=a.result.greeting,setGreetingAudio(a.result.title),showStatus(
+""),showStudio(),byId("editToggle").offsetWidth?(byId("editor").scrollIntoView(),byId("preset").focus({preventScroll:!0})):
+(window.scrollTo(0,0),byId("change").focus({preventScroll:!0}))},r.postMessage({bytes:n,name:t.name},[n])}catch{o===fileSelectionRevision&&
+loadingGame&&e("browser")}}byId("use").onclick=()=>{gameWorker.postMessage({index:+byId("variant").value}),byId("chooser").
+hidden=!0,showStatus("reading"),byId("cancel").focus()};function cancelLoad(){finishGameLoad(),showStatus("")}byId("canc\
+el").onclick=cancelLoad,byId("loading").oncancel=t=>{t.preventDefault(),cancelLoad()},byId("open").onclick=byId("change").
+onclick=()=>byId("file").click(),onFileSelection("file",loadGame),window.addEventListener("dragover",t=>{t.dataTransfer.
+types.includes("Files")&&(t.preventDefault(),document.body.classList.add("drag"))}),window.addEventListener("dragleave",
+t=>{t.relatedTarget||document.body.classList.remove("drag")}),window.addEventListener("drop",t=>{t.preventDefault(),document.
+body.classList.remove("drag");const o=t.dataTransfer.files[0];o&&(/\.txt$/i.test(o.name)?importDialogueFile(o):loadGame(
+o))}),localize(),selectPreset(+byId("preset").value),initDisplay();
+    </script>
+  </body>
+</html>
