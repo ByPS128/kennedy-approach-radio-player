@@ -8,9 +8,10 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta
       name="description"
-      content="A little interactive museum of the 8-bit Atari. Hear the original speech technology from Kennedy Approach (1985) using your own copy of the game.">
+      content="Hear the tower and pilot voices from Kennedy Approach, MicroProse’s 1985 Atari 8-bit game. Play the greeting or load your own game file to write radio dialogues.">
+    <link rel="canonical" href="https://byps128.github.io/kennedy-approach-radio-player/">
     <link rel="icon" href="data:,">
-    <title>Kennedy Approach · Radio room</title>
+    <title data-cs="Kennedy Approach – rádiové hlasy z osmibitového Atari">Kennedy Approach Radio Player – Atari 8-bit Speech</title>
     <style>
 *{box-sizing:border-box}:root{scrollbar-gutter:stable;color-scheme:dark;--bg: #0b141c;--card: #121f29;--field: #0c1821;--edge:
 #30414e;--ink: #ecf4f7;--dim: #a8bcc7;--green: #75e7b6;--amber: #ffc677;--tint: #193931;--warn: #ff9898;--mono: ui-monospace,
@@ -223,9 +224,10 @@ position:static;max-height:calc(100dvh - 60px)}.desk .panel{padding:12px}.mobile
             </div>
             <p
               class="museum"
-              data-cs="Je to vlastně takové malé interaktivní muzeum osmibitového Atari."
+              data-cs="Poslechni si věž a pilota z Kennedy Approach, hry o řízení letového provozu, kterou pro osmibitové Atari v roce 1985 vydala společnost MicroProse."
             >
-              In a way, this is a little interactive museum of the 8-bit Atari.
+              Listen to the tower and pilot from Kennedy Approach, MicroProse’s 1985 air traffic
+              control game for the Atari 8-bit.
             </p>
             <p
               data-cs="Taky tě při prvním pilotově „Roger“ napadlo, jak může osmibitové Atari s pouhými 64 KB paměti takhle mluvit?"
@@ -1044,32 +1046,31 @@ attempts=0,renderQuiz()},byId("quiz").ontoggle=()=>{!byId("quiz").open&&playback
 let source=null,gameWorker=null,workerUrl=null,statusCode="",loadingGame=!1,fileSelectionRevision=0;byId("open").insertAdjacentHTML(
 "afterbegin",icon("open"));function localize(){subtitlesChosenManually||(byId("subs").checked=useCzech),setAccessibleLabel(
 byId("seconds"),translate("Pause length in seconds","Délka pauzy v sekundách")),document.documentElement.lang=translate(
-"en","cs"),document.documentElement.dataset.theme=theme,document.title="Kennedy Approach · "+translate("Radio room","Rá\
-diová dílna");for(const e of queryAll("[data-cs]"))e.dataset.en??=e.textContent,e.textContent=translate(e.dataset.en,e.
-dataset.cs);byId("en").setAttribute("aria-pressed",!useCzech),byId("cs").setAttribute("aria-pressed",useCzech),setOptions(
-"theme",[["light",translate("☀ Light","☀ Světlý")],["dark",translate("☾ Dark","☾ Tmavý")],["kennedy","Kennedy\
- Approach"]]),byId("theme").value=theme,setAccessibleLabel(byId("theme"),translate("Theme","Vzhled")),paletteLabel();const t=[
-VoiceRole.TOWER,VoiceRole.PILOT,VoiceRole.NORMAL].map(e=>[e,voiceLabel(e)]);setOptions("quizVoice",[["?",translate("Rand\
-om","Náhodný")],...t]),setOptions("voice",t),setOptions("group",[["",translate("All groups","Všechny skupiny")],...dictionaryGroups.
-map((e,n)=>[n,translate(...e)]),[7,translate("Greeting ★","Pozdrav ★")]]);const o=byId("preset").value;byId("preset").
-replaceChildren();for(const{title:e,entries:n}of presetGroups){const r=createElement("optgroup");r.label=translate(...e);
-for(const a of n)r.append(new Option(translate(...a.title),presets.indexOf(a)));byId("preset").append(r)}byId("preset").
-value=o||stepDescentIndex,byId("search").placeholder=translate("Word or HEX","Slovo nebo HEX");for(const[e,n]of[["search",
-byId("search").placeholder],["group",translate("Group","Skupina")],["speed",translate("Playback speed","Rychlost poslech\
-u")],["script",translate("Dialogue in HEX","Dialog v HEX")]])setAccessibleLabel(byId(e),n);for(const e of queryAll("[dat\
-a-insert]")){const n=e.dataset.insert;n.length===1&&(e.textContent=n+" · "+voiceLabel(n.toLowerCase())),setAccessibleLabel(
-e,translate("Insert ","Vložit ")+e.textContent)}showStatus(),showSource(),renderDictionary(),refreshDialogue()}byId("en").
-onclick=byId("cs").onclick=t=>{useCzech=t.currentTarget.id==="cs",savePreference("lang",translate("en","cs")),localize()},
-byId("theme").onchange=()=>{theme=byId("theme").value,savePreference("theme",theme),document.documentElement.dataset.theme=
-theme,drawWaveforms()};function messages(){return{reading:translate("Reading your file…","Čtu soubor…"),working:translate(
-"Reconstructing voices…","Rekonstruuji hlasy…"),format:translate("Unrecognized file. Choose an Atari 8-bit Kennedy A\
-pproach image or ZIP.","Soubor se nepodařilo rozpoznat. Vyber obraz Kennedy Approach pro osmibitové Atari nebo ZIP."),
-layout:translate("This version has an unknown speech layout. Try another image.","Tahle verze má neznámé rozložení řeči.\
- Zkus jiný obraz."),cpu:translate("The speech routine could not be reconstructed. Try another version.","Řečovou rutinu\
- se nepodařilo zpracovat. Zkus jinou verzi."),mismatch:translate("Audio verification failed. Try a different copy.","Zv\
-uk nesouhlasí s referencí. Zkus jinou kopii."),archive:translate("Damaged, encrypted or unsupported ZIP. Try extractin\
-g it first.","Poškozený, šifrovaný nebo nepodporovaný ZIP. Zkus ho nejprve rozbalit."),browser:translate("Try openi\
-ng the unpacked image in a recent browser.","Zkus otevřít rozbalený obraz v aktuálním prohlížeči."),secure:translate(
+"en","cs"),document.documentElement.dataset.theme=theme;for(const e of queryAll("[data-cs]"))e.dataset.en??=e.textContent,
+e.textContent=translate(e.dataset.en,e.dataset.cs);byId("en").setAttribute("aria-pressed",!useCzech),byId("cs").setAttribute(
+"aria-pressed",useCzech),setOptions("theme",[["light",translate("☀ Light","☀ Světlý")],["dark",translate("☾ Dark",
+"☾ Tmavý")],["kennedy","Kennedy Approach"]]),byId("theme").value=theme,setAccessibleLabel(byId("theme"),translate("Th\
+eme","Vzhled")),paletteLabel();const t=[VoiceRole.TOWER,VoiceRole.PILOT,VoiceRole.NORMAL].map(e=>[e,voiceLabel(e)]);setOptions(
+"quizVoice",[["?",translate("Random","Náhodný")],...t]),setOptions("voice",t),setOptions("group",[["",translate("All g\
+roups","Všechny skupiny")],...dictionaryGroups.map((e,n)=>[n,translate(...e)]),[7,translate("Greeting ★","Pozdrav ★")]]);
+const o=byId("preset").value;byId("preset").replaceChildren();for(const{title:e,entries:n}of presetGroups){const r=createElement(
+"optgroup");r.label=translate(...e);for(const a of n)r.append(new Option(translate(...a.title),presets.indexOf(a)));byId(
+"preset").append(r)}byId("preset").value=o||stepDescentIndex,byId("search").placeholder=translate("Word or HEX","Slovo n\
+ebo HEX");for(const[e,n]of[["search",byId("search").placeholder],["group",translate("Group","Skupina")],["speed",translate(
+"Playback speed","Rychlost poslechu")],["script",translate("Dialogue in HEX","Dialog v HEX")]])setAccessibleLabel(byId(e),
+n);for(const e of queryAll("[data-insert]")){const n=e.dataset.insert;n.length===1&&(e.textContent=n+" · "+voiceLabel(n.
+toLowerCase())),setAccessibleLabel(e,translate("Insert ","Vložit ")+e.textContent)}showStatus(),showSource(),renderDictionary(),
+refreshDialogue()}byId("en").onclick=byId("cs").onclick=t=>{useCzech=t.currentTarget.id==="cs",savePreference("lang",translate(
+"en","cs")),localize()},byId("theme").onchange=()=>{theme=byId("theme").value,savePreference("theme",theme),document.documentElement.
+dataset.theme=theme,drawWaveforms()};function messages(){return{reading:translate("Reading your file…","Čtu soubor…"),
+working:translate("Reconstructing voices…","Rekonstruuji hlasy…"),format:translate("Unrecognized file. Choose an Ata\
+ri 8-bit Kennedy Approach image or ZIP.","Soubor se nepodařilo rozpoznat. Vyber obraz Kennedy Approach pro osmibitové At\
+ari nebo ZIP."),layout:translate("This version has an unknown speech layout. Try another image.","Tahle verze má neznámé\
+ rozložení řeči. Zkus jiný obraz."),cpu:translate("The speech routine could not be reconstructed. Try another versi\
+on.","Řečovou rutinu se nepodařilo zpracovat. Zkus jinou verzi."),mismatch:translate("Audio verification failed. Try \
+a different copy.","Zvuk nesouhlasí s referencí. Zkus jinou kopii."),archive:translate("Damaged, encrypted or unsuppor\
+ted ZIP. Try extracting it first.","Poškozený, šifrovaný nebo nepodporovaný ZIP. Zkus ho nejprve rozbalit."),browser:translate(
+"Try opening the unpacked image in a recent browser.","Zkus otevřít rozbalený obraz v aktuálním prohlížeči."),secure:translate(
 "Open the HTML locally or use HTTPS or localhost.","Otevři HTML z disku, přes HTTPS nebo localhost."),empty:translate(
 "No ATR, XEX or BIN image found in this ZIP.","V ZIPu není obraz ATR, XEX ani BIN."),large:translate("Archive too large\
  or too deeply nested. Select one image directly.","Archiv je příliš velký nebo vnořený. Vyber přímo jeden obraz."),
